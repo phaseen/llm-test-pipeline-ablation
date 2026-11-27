@@ -1,0 +1,559 @@
+{
+ "conditions": {
+  "us.amazon.nova-lite-v1:0|A": {
+   "n_units": 12,
+   "n_accepted": {
+    "mean": 5.666666666666667,
+    "ci_low": 3.5,
+    "ci_high": 7.75,
+    "n": 12
+   },
+   "line_cov": {
+    "mean": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "n": 1
+   },
+   "branch_cov": {
+    "mean": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "n": 1
+   },
+   "mutation_score": {
+    "mean": 0.6452651515151515,
+    "ci_low": 0.38484848484848483,
+    "ci_high": 0.8583333333333334,
+    "n": 12
+   },
+   "calls": {
+    "mean": 1.0,
+    "ci_low": 1.0,
+    "ci_high": 1.0,
+    "n": 12
+   },
+   "repairs": {
+    "mean": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "n": 12
+   },
+   "input_tokens": {
+    "mean": 241.5,
+    "ci_low": 216.33333333333334,
+    "ci_high": 266.75,
+    "n": 12
+   },
+   "output_tokens": {
+    "mean": 535.3333333333334,
+    "ci_low": 481.1666666666667,
+    "ci_high": 589.8333333333334,
+    "n": 12
+   }
+  },
+  "us.amazon.nova-lite-v1:0|B": {
+   "n_units": 12,
+   "n_accepted": {
+    "mean": 12.0,
+    "ci_low": 9.333333333333334,
+    "ci_high": 14.666666666666666,
+    "n": 12
+   },
+   "line_cov": {
+    "mean": null,
+    "ci_low": null,
+    "ci_high": null,
+    "n": 0
+   },
+   "branch_cov": {
+    "mean": null,
+    "ci_low": null,
+    "ci_high": null,
+    "n": 0
+   },
+   "mutation_score": {
+    "mean": 0.8327651515151516,
+    "ci_low": 0.65,
+    "ci_high": 0.9640151515151515,
+    "n": 12
+   },
+   "calls": {
+    "mean": 2.0,
+    "ci_low": 2.0,
+    "ci_high": 2.0,
+    "n": 12
+   },
+   "repairs": {
+    "mean": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "n": 12
+   },
+   "input_tokens": {
+    "mean": 1559.3333333333333,
+    "ci_low": 1412.25,
+    "ci_high": 1737.25,
+    "n": 12
+   },
+   "output_tokens": {
+    "mean": 2044.9166666666667,
+    "ci_low": 1690.3333333333333,
+    "ci_high": 2471.1666666666665,
+    "n": 12
+   }
+  },
+  "us.amazon.nova-lite-v1:0|C": {
+   "n_units": 12,
+   "n_accepted": {
+    "mean": 4.916666666666667,
+    "ci_low": 3.0833333333333335,
+    "ci_high": 7.0,
+    "n": 12
+   },
+   "line_cov": {
+    "mean": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "n": 2
+   },
+   "branch_cov": {
+    "mean": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "n": 2
+   },
+   "mutation_score": {
+    "mean": 0.6369318181818182,
+    "ci_low": 0.37178030303030307,
+    "ci_high": 0.8702651515151515,
+    "n": 12
+   },
+   "calls": {
+    "mean": 3.4166666666666665,
+    "ci_low": 2.75,
+    "ci_high": 4.0,
+    "n": 12
+   },
+   "repairs": {
+    "mean": 2.4166666666666665,
+    "ci_low": 1.75,
+    "ci_high": 3.0,
+    "n": 12
+   },
+   "input_tokens": {
+    "mean": 3018.75,
+    "ci_low": 2124.25,
+    "ci_high": 3897.5,
+    "n": 12
+   },
+   "output_tokens": {
+    "mean": 1690.8333333333333,
+    "ci_low": 1384.6666666666667,
+    "ci_high": 1967.4166666666667,
+    "n": 12
+   }
+  },
+  "us.amazon.nova-lite-v1:0|D": {
+   "n_units": 12,
+   "n_accepted": {
+    "mean": 10.833333333333334,
+    "ci_low": 7.416666666666667,
+    "ci_high": 14.083333333333334,
+    "n": 12
+   },
+   "line_cov": {
+    "mean": null,
+    "ci_low": null,
+    "ci_high": null,
+    "n": 0
+   },
+   "branch_cov": {
+    "mean": null,
+    "ci_low": null,
+    "ci_high": null,
+    "n": 0
+   },
+   "mutation_score": {
+    "mean": 0.7910984848484849,
+    "ci_low": 0.6145833333333334,
+    "ci_high": 0.9265151515151516,
+    "n": 12
+   },
+   "calls": {
+    "mean": 4.166666666666667,
+    "ci_low": 3.5833333333333335,
+    "ci_high": 4.75,
+    "n": 12
+   },
+   "repairs": {
+    "mean": 2.1666666666666665,
+    "ci_low": 1.5833333333333333,
+    "ci_high": 2.75,
+    "n": 12
+   },
+   "input_tokens": {
+    "mean": 5917.5,
+    "ci_low": 4287.333333333333,
+    "ci_high": 7465.916666666667,
+    "n": 12
+   },
+   "output_tokens": {
+    "mean": 4286.916666666667,
+    "ci_low": 3139.5833333333335,
+    "ci_high": 5436.083333333333,
+    "n": 12
+   }
+  },
+  "us.anthropic.claude-sonnet-5|A": {
+   "n_units": 12,
+   "n_accepted": {
+    "mean": 14.0,
+    "ci_low": 10.166666666666666,
+    "ci_high": 17.25,
+    "n": 12
+   },
+   "line_cov": {
+    "mean": null,
+    "ci_low": null,
+    "ci_high": null,
+    "n": 0
+   },
+   "branch_cov": {
+    "mean": null,
+    "ci_low": null,
+    "ci_high": null,
+    "n": 0
+   },
+   "mutation_score": {
+    "mean": 0.7777777777777778,
+    "ci_low": 0.5416666666666666,
+    "ci_high": 0.9722222222222222,
+    "n": 12
+   },
+   "calls": {
+    "mean": 1.0,
+    "ci_low": 1.0,
+    "ci_high": 1.0,
+    "n": 12
+   },
+   "repairs": {
+    "mean": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "n": 12
+   },
+   "input_tokens": {
+    "mean": 336.8333333333333,
+    "ci_low": 305.0,
+    "ci_high": 367.3333333333333,
+    "n": 12
+   },
+   "output_tokens": {
+    "mean": 1019.4166666666666,
+    "ci_low": 790.5833333333334,
+    "ci_high": 1361.3333333333333,
+    "n": 12
+   }
+  },
+  "us.anthropic.claude-sonnet-5|B": {
+   "n_units": 12,
+   "n_accepted": {
+    "mean": 15.166666666666666,
+    "ci_low": 11.75,
+    "ci_high": 18.083333333333332,
+    "n": 12
+   },
+   "line_cov": {
+    "mean": null,
+    "ci_low": null,
+    "ci_high": null,
+    "n": 0
+   },
+   "branch_cov": {
+    "mean": null,
+    "ci_low": null,
+    "ci_high": null,
+    "n": 0
+   },
+   "mutation_score": {
+    "mean": 0.7777777777777778,
+    "ci_low": 0.5555555555555556,
+    "ci_high": 0.9722222222222222,
+    "n": 12
+   },
+   "calls": {
+    "mean": 2.0,
+    "ci_low": 2.0,
+    "ci_high": 2.0,
+    "n": 12
+   },
+   "repairs": {
+    "mean": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "n": 12
+   },
+   "input_tokens": {
+    "mean": 2074.5,
+    "ci_low": 1782.8333333333333,
+    "ci_high": 2304.1666666666665,
+    "n": 12
+   },
+   "output_tokens": {
+    "mean": 3585.1666666666665,
+    "ci_low": 3072.1666666666665,
+    "ci_high": 4137.166666666667,
+    "n": 12
+   }
+  },
+  "us.anthropic.claude-sonnet-5|C": {
+   "n_units": 12,
+   "n_accepted": {
+    "mean": 14.666666666666666,
+    "ci_low": 10.583333333333334,
+    "ci_high": 18.916666666666668,
+    "n": 12
+   },
+   "line_cov": {
+    "mean": null,
+    "ci_low": null,
+    "ci_high": null,
+    "n": 0
+   },
+   "branch_cov": {
+    "mean": null,
+    "ci_low": null,
+    "ci_high": null,
+    "n": 0
+   },
+   "mutation_score": {
+    "mean": 0.7777777777777778,
+    "ci_low": 0.5416666666666666,
+    "ci_high": 0.9722222222222222,
+    "n": 12
+   },
+   "calls": {
+    "mean": 1.3333333333333333,
+    "ci_low": 1.0,
+    "ci_high": 1.9166666666666667,
+    "n": 12
+   },
+   "repairs": {
+    "mean": 0.3333333333333333,
+    "ci_low": 0.0,
+    "ci_high": 0.9166666666666666,
+    "n": 12
+   },
+   "input_tokens": {
+    "mean": 823.5,
+    "ci_low": 327.4166666666667,
+    "ci_high": 1671.0,
+    "n": 12
+   },
+   "output_tokens": {
+    "mean": 2192.8333333333335,
+    "ci_low": 884.0,
+    "ci_high": 4541.833333333333,
+    "n": 12
+   }
+  },
+  "us.anthropic.claude-sonnet-5|D": {
+   "n_units": 12,
+   "n_accepted": {
+    "mean": 15.916666666666666,
+    "ci_low": 14.0,
+    "ci_high": 18.0,
+    "n": 12
+   },
+   "line_cov": {
+    "mean": null,
+    "ci_low": null,
+    "ci_high": null,
+    "n": 0
+   },
+   "branch_cov": {
+    "mean": null,
+    "ci_low": null,
+    "ci_high": null,
+    "n": 0
+   },
+   "mutation_score": {
+    "mean": 0.8611111111111112,
+    "ci_low": 0.6666666666666666,
+    "ci_high": 1.0,
+    "n": 12
+   },
+   "calls": {
+    "mean": 2.5,
+    "ci_low": 2.25,
+    "ci_high": 2.75,
+    "n": 12
+   },
+   "repairs": {
+    "mean": 0.5,
+    "ci_low": 0.25,
+    "ci_high": 0.75,
+    "n": 12
+   },
+   "input_tokens": {
+    "mean": 2892.0833333333335,
+    "ci_low": 2381.75,
+    "ci_high": 3438.0833333333335,
+    "n": 12
+   },
+   "output_tokens": {
+    "mean": 4416.75,
+    "ci_low": 3311.8333333333335,
+    "ci_high": 5585.5,
+    "n": 12
+   }
+  }
+ },
+ "paired_vs_A": {
+  "us.amazon.nova-lite-v1:0|B|n_accepted": {
+   "mean_diff": 6.333333333333333,
+   "ci_low": 3.8333333333333335,
+   "ci_high": 8.833333333333334,
+   "n": 12
+  },
+  "us.amazon.nova-lite-v1:0|B|line_cov": {
+   "mean_diff": null,
+   "ci_low": null,
+   "ci_high": null,
+   "n": 0
+  },
+  "us.amazon.nova-lite-v1:0|B|branch_cov": {
+   "mean_diff": null,
+   "ci_low": null,
+   "ci_high": null,
+   "n": 0
+  },
+  "us.amazon.nova-lite-v1:0|B|mutation_score": {
+   "mean_diff": 0.1875,
+   "ci_low": 0.0,
+   "ci_high": 0.4375,
+   "n": 12
+  },
+  "us.amazon.nova-lite-v1:0|C|n_accepted": {
+   "mean_diff": -0.75,
+   "ci_low": -2.5,
+   "ci_high": 0.8333333333333334,
+   "n": 12
+  },
+  "us.amazon.nova-lite-v1:0|C|line_cov": {
+   "mean_diff": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0,
+   "n": 1
+  },
+  "us.amazon.nova-lite-v1:0|C|branch_cov": {
+   "mean_diff": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0,
+   "n": 1
+  },
+  "us.amazon.nova-lite-v1:0|C|mutation_score": {
+   "mean_diff": -0.00833333333333334,
+   "ci_low": -0.19166666666666668,
+   "ci_high": 0.25,
+   "n": 12
+  },
+  "us.amazon.nova-lite-v1:0|D|n_accepted": {
+   "mean_diff": 5.166666666666667,
+   "ci_low": 2.0833333333333335,
+   "ci_high": 8.333333333333334,
+   "n": 12
+  },
+  "us.amazon.nova-lite-v1:0|D|line_cov": {
+   "mean_diff": null,
+   "ci_low": null,
+   "ci_high": null,
+   "n": 0
+  },
+  "us.amazon.nova-lite-v1:0|D|branch_cov": {
+   "mean_diff": null,
+   "ci_low": null,
+   "ci_high": null,
+   "n": 0
+  },
+  "us.amazon.nova-lite-v1:0|D|mutation_score": {
+   "mean_diff": 0.14583333333333334,
+   "ci_low": -0.03472222222222223,
+   "ci_high": 0.3819444444444445,
+   "n": 12
+  },
+  "us.anthropic.claude-sonnet-5|B|n_accepted": {
+   "mean_diff": 1.1666666666666667,
+   "ci_low": -3.0833333333333335,
+   "ci_high": 5.166666666666667,
+   "n": 12
+  },
+  "us.anthropic.claude-sonnet-5|B|line_cov": {
+   "mean_diff": null,
+   "ci_low": null,
+   "ci_high": null,
+   "n": 0
+  },
+  "us.anthropic.claude-sonnet-5|B|branch_cov": {
+   "mean_diff": null,
+   "ci_low": null,
+   "ci_high": null,
+   "n": 0
+  },
+  "us.anthropic.claude-sonnet-5|B|mutation_score": {
+   "mean_diff": 0.0,
+   "ci_low": -0.25,
+   "ci_high": 0.25,
+   "n": 12
+  },
+  "us.anthropic.claude-sonnet-5|C|n_accepted": {
+   "mean_diff": 0.6666666666666666,
+   "ci_low": -1.5833333333333333,
+   "ci_high": 2.6666666666666665,
+   "n": 12
+  },
+  "us.anthropic.claude-sonnet-5|C|line_cov": {
+   "mean_diff": null,
+   "ci_low": null,
+   "ci_high": null,
+   "n": 0
+  },
+  "us.anthropic.claude-sonnet-5|C|branch_cov": {
+   "mean_diff": null,
+   "ci_low": null,
+   "ci_high": null,
+   "n": 0
+  },
+  "us.anthropic.claude-sonnet-5|C|mutation_score": {
+   "mean_diff": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0,
+   "n": 12
+  },
+  "us.anthropic.claude-sonnet-5|D|n_accepted": {
+   "mean_diff": 1.9166666666666667,
+   "ci_low": -0.8333333333333334,
+   "ci_high": 5.333333333333333,
+   "n": 12
+  },
+  "us.anthropic.claude-sonnet-5|D|line_cov": {
+   "mean_diff": null,
+   "ci_low": null,
+   "ci_high": null,
+   "n": 0
+  },
+  "us.anthropic.claude-sonnet-5|D|branch_cov": {
+   "mean_diff": null,
+   "ci_low": null,
+   "ci_high": null,
+   "n": 0
+  },
+  "us.anthropic.claude-sonnet-5|D|mutation_score": {
+   "mean_diff": 0.08333333333333333,
+   "ci_low": 0.0,
+   "ci_high": 0.25,
+   "n": 12
+  }
+ },
+ "cost_per_accepted_test": {}
+}

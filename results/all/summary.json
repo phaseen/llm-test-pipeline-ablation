@@ -1,0 +1,559 @@
+{
+ "conditions": {
+  "us.amazon.nova-lite-v1:0|A": {
+   "n_units": 36,
+   "n_accepted": {
+    "mean": 5.222222222222222,
+    "ci_low": 4.055555555555555,
+    "ci_high": 6.333333333333333,
+    "n": 36
+   },
+   "line_cov": {
+    "mean": 0.8268090569561158,
+    "ci_low": 0.6993464052287582,
+    "ci_high": 0.9327731092436975,
+    "n": 34
+   },
+   "branch_cov": {
+    "mean": 0.752,
+    "ci_low": 0.5783333333333334,
+    "ci_high": 0.889,
+    "n": 25
+   },
+   "mutation_score": {
+    "mean": 0.711847643097643,
+    "ci_low": 0.5722643097643098,
+    "ci_high": 0.8333754208754208,
+    "n": 36
+   },
+   "calls": {
+    "mean": 1.0,
+    "ci_low": 1.0,
+    "ci_high": 1.0,
+    "n": 36
+   },
+   "repairs": {
+    "mean": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "n": 36
+   },
+   "input_tokens": {
+    "mean": 229.16666666666666,
+    "ci_low": 210.38888888888889,
+    "ci_high": 248.25,
+    "n": 36
+   },
+   "output_tokens": {
+    "mean": 499.6111111111111,
+    "ci_low": 459.77777777777777,
+    "ci_high": 544.1944444444445,
+    "n": 36
+   }
+  },
+  "us.amazon.nova-lite-v1:0|B": {
+   "n_units": 36,
+   "n_accepted": {
+    "mean": 8.88888888888889,
+    "ci_low": 7.083333333333333,
+    "ci_high": 10.61111111111111,
+    "n": 36
+   },
+   "line_cov": {
+    "mean": 0.8563375350140056,
+    "ci_low": 0.7489495798319328,
+    "ci_high": 0.9408263305322129,
+    "n": 34
+   },
+   "branch_cov": {
+    "mean": 0.8221014492753624,
+    "ci_low": 0.6833333333333333,
+    "ci_high": 0.9398550724637681,
+    "n": 23
+   },
+   "mutation_score": {
+    "mean": 0.756986531986532,
+    "ci_low": 0.6347643097643098,
+    "ci_high": 0.8723063973063973,
+    "n": 36
+   },
+   "calls": {
+    "mean": 2.0,
+    "ci_low": 2.0,
+    "ci_high": 2.0,
+    "n": 36
+   },
+   "repairs": {
+    "mean": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "n": 36
+   },
+   "input_tokens": {
+    "mean": 1570.0833333333333,
+    "ci_low": 1430.1944444444443,
+    "ci_high": 1730.9444444444443,
+    "n": 36
+   },
+   "output_tokens": {
+    "mean": 2109.4166666666665,
+    "ci_low": 1826.0833333333333,
+    "ci_high": 2449.1388888888887,
+    "n": 36
+   }
+  },
+  "us.amazon.nova-lite-v1:0|C": {
+   "n_units": 36,
+   "n_accepted": {
+    "mean": 5.583333333333333,
+    "ci_low": 4.611111111111111,
+    "ci_high": 6.611111111111111,
+    "n": 36
+   },
+   "line_cov": {
+    "mean": 0.8818011463844797,
+    "ci_low": 0.7890432098765432,
+    "ci_high": 0.9608134920634921,
+    "n": 36
+   },
+   "branch_cov": {
+    "mean": 0.8220000000000001,
+    "ci_low": 0.679,
+    "ci_high": 0.94,
+    "n": 25
+   },
+   "mutation_score": {
+    "mean": 0.8141624579124579,
+    "ci_low": 0.7046296296296296,
+    "ci_high": 0.9143518518518517,
+    "n": 36
+   },
+   "calls": {
+    "mean": 3.25,
+    "ci_low": 2.861111111111111,
+    "ci_high": 3.638888888888889,
+    "n": 36
+   },
+   "repairs": {
+    "mean": 2.25,
+    "ci_low": 1.8611111111111112,
+    "ci_high": 2.638888888888889,
+    "n": 36
+   },
+   "input_tokens": {
+    "mean": 2976.5833333333335,
+    "ci_low": 2431.527777777778,
+    "ci_high": 3525.8333333333335,
+    "n": 36
+   },
+   "output_tokens": {
+    "mean": 1580.5277777777778,
+    "ci_low": 1350.2222222222222,
+    "ci_high": 1838.3055555555557,
+    "n": 36
+   }
+  },
+  "us.amazon.nova-lite-v1:0|D": {
+   "n_units": 36,
+   "n_accepted": {
+    "mean": 10.86111111111111,
+    "ci_low": 9.0,
+    "ci_high": 12.75,
+    "n": 36
+   },
+   "line_cov": {
+    "mean": 0.9349206349206349,
+    "ci_low": 0.8636574074074074,
+    "ci_high": 0.9828042328042328,
+    "n": 36
+   },
+   "branch_cov": {
+    "mean": 0.8853333333333333,
+    "ci_low": 0.7833333333333333,
+    "ci_high": 0.96,
+    "n": 25
+   },
+   "mutation_score": {
+    "mean": 0.868097643097643,
+    "ci_low": 0.7803661616161617,
+    "ci_high": 0.9365740740740741,
+    "n": 36
+   },
+   "calls": {
+    "mean": 4.305555555555555,
+    "ci_low": 3.9166666666666665,
+    "ci_high": 4.666666666666667,
+    "n": 36
+   },
+   "repairs": {
+    "mean": 2.3055555555555554,
+    "ci_low": 1.9166666666666667,
+    "ci_high": 2.6666666666666665,
+    "n": 36
+   },
+   "input_tokens": {
+    "mean": 6189.555555555556,
+    "ci_low": 5102.888888888889,
+    "ci_high": 7381.25,
+    "n": 36
+   },
+   "output_tokens": {
+    "mean": 4186.111111111111,
+    "ci_low": 3501.222222222222,
+    "ci_high": 4964.083333333333,
+    "n": 36
+   }
+  },
+  "us.anthropic.claude-sonnet-5|A": {
+   "n_units": 36,
+   "n_accepted": {
+    "mean": 14.333333333333334,
+    "ci_low": 12.666666666666666,
+    "ci_high": 15.805555555555555,
+    "n": 36
+   },
+   "line_cov": {
+    "mean": 0.9950980392156863,
+    "ci_low": 0.9852941176470589,
+    "ci_high": 1.0,
+    "n": 34
+   },
+   "branch_cov": {
+    "mean": 0.9886363636363636,
+    "ci_low": 0.9659090909090909,
+    "ci_high": 1.0,
+    "n": 22
+   },
+   "mutation_score": {
+    "mean": 0.880787037037037,
+    "ci_low": 0.7766203703703703,
+    "ci_high": 0.9618055555555556,
+    "n": 36
+   },
+   "calls": {
+    "mean": 1.0,
+    "ci_low": 1.0,
+    "ci_high": 1.0,
+    "n": 36
+   },
+   "repairs": {
+    "mean": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "n": 36
+   },
+   "input_tokens": {
+    "mean": 320.0833333333333,
+    "ci_low": 294.6388888888889,
+    "ci_high": 345.8333333333333,
+    "n": 36
+   },
+   "output_tokens": {
+    "mean": 1105.861111111111,
+    "ci_low": 910.7222222222222,
+    "ci_high": 1351.7777777777778,
+    "n": 36
+   }
+  },
+  "us.anthropic.claude-sonnet-5|B": {
+   "n_units": 36,
+   "n_accepted": {
+    "mean": 15.36111111111111,
+    "ci_low": 13.305555555555555,
+    "ci_high": 17.25,
+    "n": 36
+   },
+   "line_cov": {
+    "mean": 0.9947916666666666,
+    "ci_low": 0.984375,
+    "ci_high": 1.0,
+    "n": 32
+   },
+   "branch_cov": {
+    "mean": 0.98125,
+    "ci_low": 0.95,
+    "ci_high": 1.0,
+    "n": 20
+   },
+   "mutation_score": {
+    "mean": 0.8356481481481481,
+    "ci_low": 0.7199074074074074,
+    "ci_high": 0.9398148148148149,
+    "n": 36
+   },
+   "calls": {
+    "mean": 2.0,
+    "ci_low": 2.0,
+    "ci_high": 2.0,
+    "n": 36
+   },
+   "repairs": {
+    "mean": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "n": 36
+   },
+   "input_tokens": {
+    "mean": 2117.8055555555557,
+    "ci_low": 1975.75,
+    "ci_high": 2240.5833333333335,
+    "n": 36
+   },
+   "output_tokens": {
+    "mean": 3761.277777777778,
+    "ci_low": 3439.6388888888887,
+    "ci_high": 4119.222222222223,
+    "n": 36
+   }
+  },
+  "us.anthropic.claude-sonnet-5|C": {
+   "n_units": 36,
+   "n_accepted": {
+    "mean": 15.722222222222221,
+    "ci_low": 13.722222222222221,
+    "ci_high": 17.694444444444443,
+    "n": 36
+   },
+   "line_cov": {
+    "mean": 1.0,
+    "ci_low": 1.0,
+    "ci_high": 1.0,
+    "n": 35
+   },
+   "branch_cov": {
+    "mean": 1.0,
+    "ci_low": 1.0,
+    "ci_high": 1.0,
+    "n": 23
+   },
+   "mutation_score": {
+    "mean": 0.9074074074074073,
+    "ci_low": 0.8125,
+    "ci_high": 0.9745370370370371,
+    "n": 36
+   },
+   "calls": {
+    "mean": 1.2777777777777777,
+    "ci_low": 1.0833333333333333,
+    "ci_high": 1.5277777777777777,
+    "n": 36
+   },
+   "repairs": {
+    "mean": 0.2777777777777778,
+    "ci_low": 0.08333333333333333,
+    "ci_high": 0.5277777777777778,
+    "n": 36
+   },
+   "input_tokens": {
+    "mean": 804.4444444444445,
+    "ci_low": 485.75,
+    "ci_high": 1200.9444444444443,
+    "n": 36
+   },
+   "output_tokens": {
+    "mean": 1763.6666666666667,
+    "ci_low": 1121.0,
+    "ci_high": 2748.3055555555557,
+    "n": 36
+   }
+  },
+  "us.anthropic.claude-sonnet-5|D": {
+   "n_units": 36,
+   "n_accepted": {
+    "mean": 16.36111111111111,
+    "ci_low": 15.38888888888889,
+    "ci_high": 17.333333333333332,
+    "n": 36
+   },
+   "line_cov": {
+    "mean": 1.0,
+    "ci_low": 1.0,
+    "ci_high": 1.0,
+    "n": 36
+   },
+   "branch_cov": {
+    "mean": 0.9947916666666666,
+    "ci_low": 0.984375,
+    "ci_high": 1.0,
+    "n": 24
+   },
+   "mutation_score": {
+    "mean": 0.9467592592592593,
+    "ci_low": 0.8703703703703703,
+    "ci_high": 0.9953703703703705,
+    "n": 36
+   },
+   "calls": {
+    "mean": 2.3055555555555554,
+    "ci_low": 2.138888888888889,
+    "ci_high": 2.5,
+    "n": 36
+   },
+   "repairs": {
+    "mean": 0.3055555555555556,
+    "ci_low": 0.1388888888888889,
+    "ci_high": 0.5,
+    "n": 36
+   },
+   "input_tokens": {
+    "mean": 2656.8333333333335,
+    "ci_low": 2391.4166666666665,
+    "ci_high": 2963.8055555555557,
+    "n": 36
+   },
+   "output_tokens": {
+    "mean": 4138.055555555556,
+    "ci_low": 3676.6944444444443,
+    "ci_high": 4657.361111111111,
+    "n": 36
+   }
+  }
+ },
+ "paired_vs_A": {
+  "us.amazon.nova-lite-v1:0|B|n_accepted": {
+   "mean_diff": 3.6666666666666665,
+   "ci_low": 1.7777777777777777,
+   "ci_high": 5.555555555555555,
+   "n": 36
+  },
+  "us.amazon.nova-lite-v1:0|B|line_cov": {
+   "mean_diff": 0.03583829365079365,
+   "ci_low": -0.07465277777777778,
+   "ci_high": 0.14868551587301587,
+   "n": 32
+  },
+  "us.amazon.nova-lite-v1:0|B|branch_cov": {
+   "mean_diff": 0.017063492063492065,
+   "ci_low": -0.11507936507936507,
+   "ci_high": 0.14126984126984127,
+   "n": 21
+  },
+  "us.amazon.nova-lite-v1:0|B|mutation_score": {
+   "mean_diff": 0.04513888888888889,
+   "ci_low": -0.08217592592592592,
+   "ci_high": 0.19328703703703703,
+   "n": 36
+  },
+  "us.amazon.nova-lite-v1:0|C|n_accepted": {
+   "mean_diff": 0.3611111111111111,
+   "ci_low": -0.6111111111111112,
+   "ci_high": 1.3611111111111112,
+   "n": 36
+  },
+  "us.amazon.nova-lite-v1:0|C|line_cov": {
+   "mean_diff": 0.048039215686274506,
+   "ci_low": -0.07941176470588236,
+   "ci_high": 0.18872549019607843,
+   "n": 34
+  },
+  "us.amazon.nova-lite-v1:0|C|branch_cov": {
+   "mean_diff": -0.010869565217391304,
+   "ci_low": -0.18478260869565216,
+   "ci_high": 0.17391304347826086,
+   "n": 23
+  },
+  "us.amazon.nova-lite-v1:0|C|mutation_score": {
+   "mean_diff": 0.1023148148148148,
+   "ci_low": -0.021296296296296303,
+   "ci_high": 0.24722222222222223,
+   "n": 36
+  },
+  "us.amazon.nova-lite-v1:0|D|n_accepted": {
+   "mean_diff": 5.638888888888889,
+   "ci_low": 3.9722222222222223,
+   "ci_high": 7.416666666666667,
+   "n": 36
+  },
+  "us.amazon.nova-lite-v1:0|D|line_cov": {
+   "mean_diff": 0.10848506069094303,
+   "ci_low": 0.0018674136321195143,
+   "ci_high": 0.23447712418300654,
+   "n": 34
+  },
+  "us.amazon.nova-lite-v1:0|D|branch_cov": {
+   "mean_diff": 0.06884057971014493,
+   "ci_low": -0.05434782608695652,
+   "ci_high": 0.20833333333333334,
+   "n": 23
+  },
+  "us.amazon.nova-lite-v1:0|D|mutation_score": {
+   "mean_diff": 0.15625,
+   "ci_low": 0.0462962962962963,
+   "ci_high": 0.2881944444444444,
+   "n": 36
+  },
+  "us.anthropic.claude-sonnet-5|B|n_accepted": {
+   "mean_diff": 1.0277777777777777,
+   "ci_low": -1.3055555555555556,
+   "ci_high": 3.4444444444444446,
+   "n": 36
+  },
+  "us.anthropic.claude-sonnet-5|B|line_cov": {
+   "mean_diff": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0,
+   "n": 30
+  },
+  "us.anthropic.claude-sonnet-5|B|branch_cov": {
+   "mean_diff": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0,
+   "n": 18
+  },
+  "us.anthropic.claude-sonnet-5|B|mutation_score": {
+   "mean_diff": -0.04513888888888889,
+   "ci_low": -0.18055555555555555,
+   "ci_high": 0.08680555555555555,
+   "n": 36
+  },
+  "us.anthropic.claude-sonnet-5|C|n_accepted": {
+   "mean_diff": 1.3888888888888888,
+   "ci_low": -0.2222222222222222,
+   "ci_high": 3.25,
+   "n": 36
+  },
+  "us.anthropic.claude-sonnet-5|C|line_cov": {
+   "mean_diff": 0.0049019607843137246,
+   "ci_low": 0.0,
+   "ci_high": 0.014705882352941173,
+   "n": 34
+  },
+  "us.anthropic.claude-sonnet-5|C|branch_cov": {
+   "mean_diff": 0.011363636363636364,
+   "ci_low": 0.0,
+   "ci_high": 0.03409090909090909,
+   "n": 22
+  },
+  "us.anthropic.claude-sonnet-5|C|mutation_score": {
+   "mean_diff": 0.02662037037037037,
+   "ci_low": 0.0,
+   "ci_high": 0.0798611111111111,
+   "n": 36
+  },
+  "us.anthropic.claude-sonnet-5|D|n_accepted": {
+   "mean_diff": 2.0277777777777777,
+   "ci_low": 0.5833333333333334,
+   "ci_high": 3.75,
+   "n": 36
+  },
+  "us.anthropic.claude-sonnet-5|D|line_cov": {
+   "mean_diff": 0.0049019607843137246,
+   "ci_low": 0.0,
+   "ci_high": 0.014705882352941173,
+   "n": 34
+  },
+  "us.anthropic.claude-sonnet-5|D|branch_cov": {
+   "mean_diff": 0.011363636363636364,
+   "ci_low": 0.0,
+   "ci_high": 0.03409090909090909,
+   "n": 22
+  },
+  "us.anthropic.claude-sonnet-5|D|mutation_score": {
+   "mean_diff": 0.06597222222222222,
+   "ci_low": 0.003472222222222222,
+   "ci_high": 0.1527777777777778,
+   "n": 36
+  }
+ },
+ "cost_per_accepted_test": {}
+}

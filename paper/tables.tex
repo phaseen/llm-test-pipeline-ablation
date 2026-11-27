@@ -1,0 +1,45 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Model & Cond. & Accepted & Line cov. & Branch cov. & Mutation score [95\% CI] & Calls & Tokens/accepted\\
+\midrule
+Nova Lite & A & 5.2 & 0.83 & 0.75 & 0.71 [0.58, 0.84] & 1.00 & 140\\
+ & B & 8.9 & 0.86 & 0.82 & 0.76 [0.63, 0.87] & 2.00 & 414\\
+ & C & 5.6 & 0.88 & 0.82 & 0.81 [0.70, 0.91] & 3.25 & 816\\
+ & D & 10.9 & 0.93 & 0.89 & 0.87 [0.78, 0.94] & 4.31 & 955\\
+\midrule
+Claude Sonnet & A & 14.3 & 1.00 & 0.99 & 0.88 [0.78, 0.96] & 1.00 & 99\\
+ & B & 15.4 & 0.99 & 0.98 & 0.84 [0.71, 0.94] & 2.00 & 383\\
+ & C & 15.7 & 1.00 & 1.00 & 0.91 [0.82, 0.98] & 1.28 & 163\\
+ & D & 16.4 & 1.00 & 0.99 & 0.95 [0.88, 1.00] & 2.31 & 415\\
+\bottomrule
+\end{tabular}
+\caption{Mean per unit over 36 units. Accepted: tests that passed three of three reruns. Coverage is of the function body by accepted tests. Calls: model calls per unit. Tokens/accepted: input plus output tokens divided by accepted tests, summed over units.}
+\label{tab:main}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Model & Contrast & Mutation score difference [95\% CI] & Accepted tests difference [95\% CI]\\
+\midrule
+Nova Lite & B$-$A & +0.045 [-0.087, +0.184] & +3.67 [+1.61, +5.58]\\
+ & C$-$A & +0.102 [-0.026, +0.236] & +0.36 [-0.67, +1.33]\\
+ & D$-$A & +0.156 [+0.044, +0.286] & +5.64 [+4.00, +7.36]\\
+ & D$-$B & +0.111 [+0.019, +0.225] & +1.97 [-0.44, +4.50]\\
+ & D$-$C & +0.054 [-0.027, +0.147] & +5.28 [+3.53, +7.17]\\
+\midrule
+Claude Sonnet & B$-$A & -0.045 [-0.188, +0.090] & +1.03 [-1.56, +3.47]\\
+ & C$-$A & +0.027 [+0.000, +0.076] & +1.39 [-0.19, +3.28]\\
+ & D$-$A & +0.066 [+0.003, +0.153] & +2.03 [+0.50, +3.75]\\
+ & D$-$B & +0.111 [+0.028, +0.222] & +1.00 [-0.64, +2.89]\\
+ & D$-$C & +0.039 [+0.000, +0.102] & +0.64 [-1.11, +2.44]\\
+\bottomrule
+\end{tabular}
+\caption{Paired per-unit differences between conditions (36 pairs each). Intervals are bootstrap 95\% intervals over units.}
+\label{tab:paired}
+\end{table}

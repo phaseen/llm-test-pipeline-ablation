@@ -6,8 +6,6 @@
 \usepackage{graphicx}
 \usepackage[hidelinks]{hyperref}
 
-\newcommand{\pending}[1]{\textbf{[PENDING: #1]}}
-
 \title{Which Stages of an LLM Test Agent Matter?\\A Modular Framework and an Ablation on Public Python Libraries}
 \author{Haseena Begum Peddapiran\\Independent Researcher, USA\\\texttt{phaseen@gmail.com}}
 \date{}
@@ -18,11 +16,17 @@
 \begin{abstract}
 Large language models can write unit tests, and many teams now wrap them in agents that interpret
 requirements, plan tests, generate code, run it and repair failures. Which of these stages earns its
-cost is rarely measured. We describe a modular framework for an LLM test agent and ablate it on
-public Python functions: one-shot generation, planning before generation, execution feedback with
-repair, and both. We measure accepted tests, line and branch coverage, mutation score and cost per
-accepted test. \pending{results sentence, written only after the runs}
-The code, data and every result file are public.
+cost is rarely measured. We describe a modular framework for an LLM test agent and ablate its stages on 36
+public Python functions with two models, a low-cost model (Amazon Nova Lite) and a stronger one (Claude Sonnet).
+The four conditions are one-shot generation, planning before generation, execution feedback with repair, and
+planning plus repair. We measure accepted tests, line and branch coverage, mutation score and tokens per accepted test.
+Execution feedback with repair is the stage that carries the gain. For Nova Lite the full pipeline raises the
+mutation score from 0.71 to 0.87 (paired difference $+0.16$, 95\% interval $[+0.04, +0.29]$); for Sonnet it rises
+from 0.88 to 0.95 ($+0.07$, $[+0.00, +0.15]$). Planning alone does not raise the mutation score for either model,
+although it raises the number of accepted tests for the low-cost model. The full pipeline costs about seven times
+the tokens per accepted test of one-shot generation for Nova Lite and four times for Sonnet, and a one-shot Sonnet
+run matches the full Nova Lite pipeline on mutation score at a tenth of the tokens. The mutation scores rest on few
+mutants per function, so we treat the results as a measured pilot rather than a ranking. Code, data and every result file are public.
 \end{abstract}
 
 \section{Introduction}
@@ -33,7 +37,7 @@ and it is often reported with coverage alone, which says little about whether th
 This paper makes three contributions.
 \begin{itemize}
 \item A modular framework for an LLM test agent with explicit artifacts, bounded loops and deterministic checks (Section~\ref{sec:framework}).
-\item An open reference implementation and an ablation of its stages on public Python libraries, measured with coverage, mutation score and cost (Sections~\ref{sec:design} and~\ref{sec:results}).
+\item An open reference implementation and an ablation of its stages on public Python libraries, measured with coverage, mutation score and token cost (Sections~\ref{sec:design} and~\ref{sec:results}).
 \item A fully committed artifact in which every number in the paper traces to a result file.
 \end{itemize}
 
@@ -45,25 +49,33 @@ ChatUniTest wraps generation in a pipeline with validation and repair~\cite{chen
 Teaching a model to debug its own output from execution results improves code generation~\cite{chen2023selfdebug}.
 Code-generation benchmarks judge programs by executing tests~\cite{chen2021humaneval}. We measure test
 quality by mutation score, the classic fault-detection proxy~\cite{jia2011mutation}, in addition to coverage.
+Our contribution relative to this work is a controlled ablation of the stages of one agent, with the same
+subjects, models and measures across all conditions, rather than a new generator.
 
 \section{A Modular Framework for LLM Test Agents}\label{sec:framework}
 The framework has four stages. Each stage produces an artifact that the next stage consumes, so a
 reviewer can inspect it and a deterministic check can gate it.
 \begin{table}[h]
 \centering
-\begin{tabular}{@{}llll@{}}
+\small
+\begin{tabular}{@{}p{3.3cm}p{3cm}p{3.6cm}p{4cm}@{}}
 \toprule
 Stage & Input & Output artifact & Control\\
 \midrule
 1. Requirement interpretation & requirement text or docstring & list of testable obligations & unresolved ambiguity is flagged, not guessed\\
 2. Test planning & obligations, code & numbered cases with inputs and expected results & plan reviewed before code is written\\
-3. Test generation and automation & plan, code & runnable test file & static screen of imports and calls\\
+3. Test generation & plan, code & runnable test file & static screen of imports and calls\\
 4. Execution and repair & test file, run output & corrected test file & bounded number of repairs\\
 \bottomrule
 \end{tabular}
 \caption{The four stages, their artifacts and controls.}
 \end{table}
-\pending{framework design principles, to be written with the author's own account of why each stage exists}
+In the reference implementation, stages 1 and 2 are one model call, the plan, because the requirement for a library
+function is its signature and docstring. We therefore ablate three components: the plan (stages 1 and 2), generation
+(stage 3, present in every condition) and repair (stage 4). The deterministic controls are part of the harness in every condition.
+Generated test files are screened before they run: only a short list of standard-library imports and the subject library may
+be imported, and calls such as \texttt{open}, \texttt{eval}, \texttt{exec} and \texttt{input} are refused. A refused file is scored as unsafe
+and counts as zero accepted tests. The repair loop runs the whole file, stops when it passes or after three repairs, and feeds the failing output back to the model.
 
 \section{Study Design}\label{sec:design}
 \textbf{Research questions.} RQ1: does planning raise test quality? RQ2: does execution feedback with
@@ -71,44 +83,69 @@ repair raise it further? RQ3: what does each stage cost per accepted test? RQ4: 
 
 \textbf{Subjects.} Public functions from permissively licensed Python libraries (toolz, more-itertools,
 boltons), selected by a fixed seed from functions with a docstring of at least 60 characters, 6 to 40 lines, no
-decorators, no nested definitions and no random, time or I/O calls. The model sees the function source and a
+decorators, no nested definitions and no random, time or I/O calls. We drew 36 units: 12 in a first pilot and 24 more drawn
+by the same seeded procedure after the pilot. The model sees the function source and a
 docstring with doctest examples removed, never the library's own tests.
 
-\textbf{Conditions.} A one-shot; B plan then generate; C generate, run, repair (up to three repairs); D plan,
-generate, run, repair. \textbf{Measures.} A test is accepted if it passes three of three reruns on the original function.
-We report pass rate, line and branch coverage of the function body by accepted tests (coverage.py), mutation
-score over at most 30 single-operator mutants, and tokens and dollars per accepted test.
+\textbf{Models.} Amazon Nova Lite and Claude Sonnet, both through Amazon Bedrock, with temperature zero where the model accepts it
+(Sonnet runs at its default) and an output limit of 4000 tokens per call.
 
-\textbf{Analysis.} Paired differences against condition~A with bootstrap confidence intervals, fixed in advance.
-A pilot decision rule was fixed before any result existed: continue only if some stage changes mutation score
-by ten points or more.
+\textbf{Conditions.} A one-shot (1 model call); B plan then generate (2 calls); C generate, run, repair (at most 4 calls); D plan,
+generate, run, repair (at most 5 calls). \textbf{Measures.} A test is accepted if it passes three of three reruns on the original function.
+We report accepted tests, line and branch coverage of the function body by accepted tests (coverage.py), mutation
+score over at most 30 single-operator mutants of the function (arithmetic, relational, logical connector, negation, constant
+and return-value replacement, generated by our own AST operators), and input plus output tokens per accepted test. We report tokens rather than dollars because
+token counts are exact and prices change.
+
+\textbf{Analysis.} Paired per-unit differences between conditions with bootstrap 95\% intervals over units. Before any result existed we fixed a pilot decision rule:
+continue only if some stage changes mutation score by ten points or more. The 12-unit pilot passed it, so we extended to 36 units. We run all conditions on all units and report all runs. Runs whose test file was refused
+or in which no test was accepted are included with a mutation score of zero.
 
 \section{Results}\label{sec:results}
-\pending{all results. Filled in only from results/summary.json after the runs; no number is typed from memory}
+Table~\ref{tab:main} gives the per-condition means and Table~\ref{tab:paired} the paired differences. All 288 runs (36 units, 2 models, 4 conditions) completed.
+Eleven runs were refused by the static screen and 22 runs ended with no accepted test.
+\input{tables.tex}
+
+\textbf{Planning (RQ1).} Planning alone does not raise the mutation score. The paired difference B$-$A is $+0.05$ for Nova Lite ($[-0.09, +0.18]$) and $-0.05$ for Sonnet ($[-0.19, +0.09]$). Planning does raise the number
+of accepted tests for the low-cost model, by 3.7 per unit ($[+1.6, +5.6]$), so it makes the model write more tests that pass without making the tests catch more faults.
+
+\textbf{Execution feedback and repair (RQ2).} Repair is the stage that moves the mutation score. For Nova Lite, repair alone adds $+0.10$ ($[-0.03, +0.24]$) and repair on top of a plan adds a further $+0.11$ over planning alone
+(D$-$B, $[+0.02, +0.23]$). For Sonnet, repair alone adds $+0.03$ ($[+0.00, +0.08]$) and the full pipeline adds $+0.11$ over planning alone ($[+0.03, +0.22]$). The full pipeline (D) is the best condition for both models:
+$+0.16$ ($[+0.04, +0.29]$) for Nova Lite and $+0.07$ ($[+0.00, +0.15]$) for Sonnet over one-shot generation. By the pre-set rule of ten points, a stage
+clears the threshold for Nova Lite (C and D) and none does for Sonnet. The Sonnet interval for D$-$A has a lower bound at zero, so we describe the effect as small and uncertain.
+
+\textbf{Cost (RQ3).} Tokens per accepted test rise with each stage. For Nova Lite they are 140, 414, 816 and 955 for A, B, C and D; for Sonnet they are 99, 383, 163 and 415. The full pipeline costs about seven times the one-shot cost for Nova Lite and four times for Sonnet.
+Sonnet's one-shot run (mutation score 0.88) matches the full Nova Lite pipeline (0.87) at about a tenth of the tokens (99 against 955), so whether the cheaper model with the pipeline is the cheaper option depends on the price ratio between the two models, which we do not model here.
+
+\textbf{Two models (RQ4).} The ordering of conditions is similar for both models, with D best and B not better than A, but the size of the gain differs. The stronger model starts near the ceiling (line coverage 1.00 and mutation score 0.88 one-shot), which leaves little room to improve.
 
 \section{Threats to Validity}
-The libraries and their tests are public and may appear in model training data; we show only source and
-docstring and plan a renamed-identifier subset. The number of units is small, so we report intervals and make no
-significance claims. One language, three libraries and two models limit generality. Mutation operators are a
-small standard set and some mutants are equivalent. Repair can make tests encode the function's actual
-behavior, including bugs.
+\textbf{Few mutants per function.} The functions are short, so most produce few mutants: the median is three per run and 30 of the 36 units have fewer than five. A mutation score is therefore a coarse fraction, and differences of a few points reflect one or two mutants.
+We report intervals and make no significance claims beyond them; the Sonnet result in particular has an interval touching zero. A larger study with longer functions or more operators would sharpen it.
+\textbf{Contamination.} The libraries are public and may appear in model training data; we show only source and docstring and did not run a renamed-identifier subset.
+\textbf{Generality.} One language, three libraries and two models limit what the results show. Both models are accessed through one provider and one prompt per stage; we did not tune prompts.
+\textbf{Mutation operators.} The operators are a small standard set and some mutants are equivalent, which lowers every score.
+\textbf{Oracle.} Repair works from failing runs on the original function, so it can make tests encode the function's actual behavior, including bugs. Planning has no such feedback, which may be part of why it adds tests but not fault detection.
+\textbf{Scoring of failures.} Unsafe or empty runs count as zero, which penalizes conditions in which a model more often produces an unusable file.
 
 \section{Conclusion}
-\pending{conclusion, after results}
+In this ablation of an LLM test agent on 36 public Python functions, the stage that raised mutation score was execution feedback with repair, especially after planning; planning alone raised the count of accepted tests but not fault detection.
+The gain was clear for a low-cost model (0.71 to 0.87) and small for a stronger one (0.88 to 0.95), at four to seven times the tokens per accepted test.
+The results are a measured pilot with few mutants per function. The implementation, the 36 units, every generated test file and every result are public so that others can extend the study.
 
 \section*{Data Availability}
-Code, data and results: \url{https://github.com/phaseen/qa-agent-component-study}.
+Code, data and results: \url{https://github.com/phaseen/qa-agent-component-study}. The generated tests and model calls for every run are in \texttt{data/raw}; \texttt{scripts/make\_tables.py} produces every table in this paper from \texttt{results/runs\_all.jsonl}.
 
 \section*{Use of AI}
-\pending{statement written by the author after the work is done; it must name every AI tool that wrote or edited text or code}
+\textbf{[AUTHOR TO CONFIRM BEFORE SUBMISSION]} The study design, the choice of subjects and the interpretation of the results are the author's. Kiro, an AI coding assistant, was used to write the experiment harness code and a first draft of this text, and the author reviewed and edited both. The study evaluates Amazon Nova Lite and Claude Sonnet, which generated the test files that are the subject of the study. The author takes responsibility for the content.
 
 \begin{thebibliography}{9}
-\bibitem{wang2024survey} J.~Wang, Y.~Huang, C.~Chen, Z.~Liu, S.~Wang, Q.~Wang. Software testing with large language models: Survey, landscape, and vision. \emph{IEEE Trans. Softw. Eng.}, 50(4):911--936, 2024. doi:10.1109/TSE.2024.3368208.
-\bibitem{schafer2024} M.~Sch\"afer, S.~Nadi, A.~Eghbali, F.~Tip. An empirical evaluation of using large language models for automated unit test generation. \emph{IEEE Trans. Softw. Eng.}, 50(1):85--105, 2024. doi:10.1109/TSE.2023.3334955.
+\bibitem{wang2024survey} J.~Wang, Y.~Huang, C.~Chen, Z.~Liu, S.~Wang, Q.~Wang. Software testing with large language models: Survey, landscape, and vision. \emph{IEEE Trans. Softw. Eng.}, 50(4):911-936, 2024. doi:10.1109/TSE.2024.3368208.
+\bibitem{schafer2024} M.~Sch\"afer, S.~Nadi, A.~Eghbali, F.~Tip. An empirical evaluation of using large language models for automated unit test generation. \emph{IEEE Trans. Softw. Eng.}, 50(1):85-105, 2024. doi:10.1109/TSE.2023.3334955.
 \bibitem{lemieux2023} C.~Lemieux, J.~P.~Inala, S.~K.~Lahiri, S.~Sen. CodaMosa: Escaping coverage plateaus in test generation with pre-trained large language models. In \emph{Proc. ICSE}, 2023. doi:10.1109/ICSE48619.2023.00085.
 \bibitem{chen2023chatunitest} Y.~Chen, Z.~Hu, C.~Zhi, et al. ChatUniTest: A framework for LLM-based test generation. arXiv:2305.04764, 2023.
 \bibitem{chen2023selfdebug} X.~Chen, M.~Lin, N.~Sch\"arli, D.~Zhou. Teaching large language models to self-debug. arXiv:2304.05128, 2023.
 \bibitem{chen2021humaneval} M.~Chen, J.~Tworek, H.~Jun, et al. Evaluating large language models trained on code. arXiv:2107.03374, 2021.
-\bibitem{jia2011mutation} Y.~Jia, M.~Harman. An analysis and survey of the development of mutation testing. \emph{IEEE Trans. Softw. Eng.}, 37(5):649--678, 2011. doi:10.1109/TSE.2010.62.
+\bibitem{jia2011mutation} Y.~Jia, M.~Harman. An analysis and survey of the development of mutation testing. \emph{IEEE Trans. Softw. Eng.}, 37(5):649-678, 2011. doi:10.1109/TSE.2010.62.
 \end{thebibliography}
 \end{document}

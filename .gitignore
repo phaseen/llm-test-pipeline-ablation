@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+.pytest_cache/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.pdf
+results/mock_*

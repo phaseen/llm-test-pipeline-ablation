@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\pending}[1]{\textbf{[PENDING: #1]}}
+
+\title{Which Stages of an LLM Test Agent Matter?\\A Modular Framework and an Ablation on Public Python Libraries}
+\author{Haseena Begum Peddapiran\\Independent Researcher, USA\\\texttt{phaseen@gmail.com}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Large language models can write unit tests, and many teams now wrap them in agents that interpret
+requirements, plan tests, generate code, run it and repair failures. Which of these stages earns its
+cost is rarely measured. We describe a modular framework for an LLM test agent and ablate it on
+public Python functions: one-shot generation, planning before generation, execution feedback with
+repair, and both. We measure accepted tests, line and branch coverage, mutation score and cost per
+accepted test. \pending{results sentence, written only after the runs}
+The code, data and every result file are public.
+\end{abstract}
+
+\section{Introduction}
+Teams that adopt LLM-based test generation soon add structure around the model: a step that reads
+the requirement, a step that plans cases, a step that runs the tests and a loop that repairs them.
+Each step adds model calls, latency and engineering effort. Evidence for which steps matter is thin,
+and it is often reported with coverage alone, which says little about whether the tests would catch a fault.
+This paper makes three contributions.
+\begin{itemize}
+\item A modular framework for an LLM test agent with explicit artifacts, bounded loops and deterministic checks (Section~\ref{sec:framework}).
+\item An open reference implementation and an ablation of its stages on public Python libraries, measured with coverage, mutation score and cost (Sections~\ref{sec:design} and~\ref{sec:results}).
+\item A fully committed artifact in which every number in the paper traces to a result file.
+\end{itemize}
+
+\section{Background and Related Work}
+Surveys cover the use of LLMs across the testing process~\cite{wang2024survey}. Empirical work shows
+that LLMs can generate useful unit tests but need execution feedback and repair~\cite{schafer2024}.
+CodaMosa combines an LLM with search-based testing to escape coverage plateaus~\cite{lemieux2023}, and
+ChatUniTest wraps generation in a pipeline with validation and repair~\cite{chen2023chatunitest}.
+Teaching a model to debug its own output from execution results improves code generation~\cite{chen2023selfdebug}.
+Code-generation benchmarks judge programs by executing tests~\cite{chen2021humaneval}. We measure test
+quality by mutation score, the classic fault-detection proxy~\cite{jia2011mutation}, in addition to coverage.
+
+\section{A Modular Framework for LLM Test Agents}\label{sec:framework}
+The framework has four stages. Each stage produces an artifact that the next stage consumes, so a
+reviewer can inspect it and a deterministic check can gate it.
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+Stage & Input & Output artifact & Control\\
+\midrule
+1. Requirement interpretation & requirement text or docstring & list of testable obligations & unresolved ambiguity is flagged, not guessed\\
+2. Test planning & obligations, code & numbered cases with inputs and expected results & plan reviewed before code is written\\
+3. Test generation and automation & plan, code & runnable test file & static screen of imports and calls\\
+4. Execution and repair & test file, run output & corrected test file & bounded number of repairs\\
+\bottomrule
+\end{tabular}
+\caption{The four stages, their artifacts and controls.}
+\end{table}
+\pending{framework design principles, to be written with the author's own account of why each stage exists}
+
+\section{Study Design}\label{sec:design}
+\textbf{Research questions.} RQ1: does planning raise test quality? RQ2: does execution feedback with
+repair raise it further? RQ3: what does each stage cost per accepted test? RQ4: do the answers hold for a strong and a low-cost model?
+
+\textbf{Subjects.} Public functions from permissively licensed Python libraries (toolz, more-itertools,
+boltons), selected by a fixed seed from functions with a docstring of at least 60 characters, 6 to 40 lines, no
+decorators, no nested definitions and no random, time or I/O calls. The model sees the function source and a
+docstring with doctest examples removed, never the library's own tests.
+
+\textbf{Conditions.} A one-shot; B plan then generate; C generate, run, repair (up to three repairs); D plan,
+generate, run, repair. \textbf{Measures.} A test is accepted if it passes three of three reruns on the original function.
+We report pass rate, line and branch coverage of the function body by accepted tests (coverage.py), mutation
+score over at most 30 single-operator mutants, and tokens and dollars per accepted test.
+
+\textbf{Analysis.} Paired differences against condition~A with bootstrap confidence intervals, fixed in advance.
+A pilot decision rule was fixed before any result existed: continue only if some stage changes mutation score
+by ten points or more.
+
+\section{Results}\label{sec:results}
+\pending{all results. Filled in only from results/summary.json after the runs; no number is typed from memory}
+
+\section{Threats to Validity}
+The libraries and their tests are public and may appear in model training data; we show only source and
+docstring and plan a renamed-identifier subset. The number of units is small, so we report intervals and make no
+significance claims. One language, three libraries and two models limit generality. Mutation operators are a
+small standard set and some mutants are equivalent. Repair can make tests encode the function's actual
+behavior, including bugs.
+
+\section{Conclusion}
+\pending{conclusion, after results}
+
+\section*{Data Availability}
+Code, data and results: \url{https://github.com/phaseen/qa-agent-component-study}.
+
+\section*{Use of AI}
+\pending{statement written by the author after the work is done; it must name every AI tool that wrote or edited text or code}
+
+\begin{thebibliography}{9}
+\bibitem{wang2024survey} J.~Wang, Y.~Huang, C.~Chen, Z.~Liu, S.~Wang, Q.~Wang. Software testing with large language models: Survey, landscape, and vision. \emph{IEEE Trans. Softw. Eng.}, 50(4):911--936, 2024. doi:10.1109/TSE.2024.3368208.
+\bibitem{schafer2024} M.~Sch\"afer, S.~Nadi, A.~Eghbali, F.~Tip. An empirical evaluation of using large language models for automated unit test generation. \emph{IEEE Trans. Softw. Eng.}, 50(1):85--105, 2024. doi:10.1109/TSE.2023.3334955.
+\bibitem{lemieux2023} C.~Lemieux, J.~P.~Inala, S.~K.~Lahiri, S.~Sen. CodaMosa: Escaping coverage plateaus in test generation with pre-trained large language models. In \emph{Proc. ICSE}, 2023. doi:10.1109/ICSE48619.2023.00085.
+\bibitem{chen2023chatunitest} Y.~Chen, Z.~Hu, C.~Zhi, et al. ChatUniTest: A framework for LLM-based test generation. arXiv:2305.04764, 2023.
+\bibitem{chen2023selfdebug} X.~Chen, M.~Lin, N.~Sch\"arli, D.~Zhou. Teaching large language models to self-debug. arXiv:2304.05128, 2023.
+\bibitem{chen2021humaneval} M.~Chen, J.~Tworek, H.~Jun, et al. Evaluating large language models trained on code. arXiv:2107.03374, 2021.
+\bibitem{jia2011mutation} Y.~Jia, M.~Harman. An analysis and survey of the development of mutation testing. \emph{IEEE Trans. Softw. Eng.}, 37(5):649--678, 2011. doi:10.1109/TSE.2010.62.
+\end{thebibliography}
+\end{document}

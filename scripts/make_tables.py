@@ -53,7 +53,7 @@ def main():
             acc = sum(r["n_accepted"] for r in d.values())
             nums.setdefault("cond", {}).setdefault(KEY[NAMES[m]], {})[c] = {"accepted": mean("n_accepted"), "line": mean("line_cov"),
                                        "branch": mean("branch_cov"), "mut": ms, "mut_lo": lo, "mut_hi": hi,
-                                       "calls": mean("calls"), "tokens_per_accepted": tok / acc if acc else None,
+                                       "calls": mean("calls"), "tokens_per_accepted": round(tok / acc) if acc else None,
                                        "n": len(d)}
             t1.append(f"{NAMES[m] if c == 'A' else ''} & {c} & {mean('n_accepted'):.1f} & {mean('line_cov'):.2f} & "
                       f"{mean('branch_cov'):.2f} & {ms:.2f} [{lo:.2f}, {hi:.2f}] & {mean('calls'):.2f} & "
@@ -81,6 +81,8 @@ def main():
            "intervals over units.}", "\\label{tab:paired}", "\\end{table}"]
     OUT.mkdir(exist_ok=True)
     (OUT / "tables.tex").write_text("\n".join(t1) + "\n\n" + "\n".join(t2) + "\n")
+    nums["magnitude"] = {k: {kk: {kkk: abs(vvv) for kkk, vvv in vv.items()} for kk, vv in v.items()}
+                         for k, v in nums["diff"].items()}
     print(json.dumps(nums, indent=1))
 
 if __name__ == "__main__":

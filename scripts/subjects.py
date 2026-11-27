@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Select the units (public functions of open-source libraries) the agent writes tests for.
+"""Select the units (public functions of open-source libraries) the pipeline writes tests for.
 
 Selection is deterministic: eligible functions are sorted, grouped by module, shuffled with a
 fixed seed and drawn round-robin across modules. The model never sees the library's tests, and

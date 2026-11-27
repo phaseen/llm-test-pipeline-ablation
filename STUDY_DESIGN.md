@@ -1,4 +1,4 @@
-# Which components of an LLM test agent matter? Study design (draft v0.1)
+# Which stages of an LLM unit-test generation pipeline matter? Study design (draft v0.1)
 
 Status: design only. No model call has been made. Fixed before any result exists.
 

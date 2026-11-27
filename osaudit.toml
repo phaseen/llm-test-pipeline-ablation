@@ -29,7 +29,7 @@ cite = "STUDY_DESIGN.md"
 
 [[numbers.allow]]
 value = "5"
-reason = "maximum model calls of condition D, fixed in scripts/agent.py"
+reason = "maximum model calls of condition D, fixed in scripts/pipeline.py"
 cite = "STUDY_DESIGN.md"
 
 [[numbers.derive]]

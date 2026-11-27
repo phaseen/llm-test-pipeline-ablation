@@ -1,6 +1,6 @@
-# LLM test agent component study
+# Execution feedback and planning in LLM unit-test generation
 
-Replication package for a study of which components of an LLM unit-test agent matter
+Replication package for a study of which stages of an LLM unit-test generation pipeline matter
 (planning, execution feedback, repair), measured on public Python libraries.
 
 Status: harness complete and tested with a mock model. Pilot not yet run. See `STUDY_DESIGN.md`.
@@ -28,7 +28,7 @@ study in a throwaway environment.
     data/units_pilot.json   the 12 selected units (source, docstring, line spans)
     data/raw/               every prompt and response of every call, one file per unit and condition
     data/prices.json        token prices
-    scripts/                subjects, agent, llm, evaluate, mutate, run_study, analyze
+    scripts/                subjects, pipeline, llm, evaluate, mutate, run_study, analyze
     tests/                  harness tests with a mock model
     results/runs.jsonl      one row per unit, condition and model
     results/summary.json    means, bootstrap intervals, paired differences

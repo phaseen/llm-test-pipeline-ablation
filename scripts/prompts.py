@@ -1,4 +1,4 @@
-"""Prompts for the stages of the test agent. Kept in one file so they can be cited and audited."""
+"""Prompts for the stages of the test-generation pipeline. Kept in one file so they can be cited and audited."""
 
 PLAN = """You are a software test engineer. Below is a Python function from the library `{module}`.
 

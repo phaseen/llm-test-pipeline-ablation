@@ -1,4 +1,4 @@
-"""The four agent conditions. Calls per unit: A 1, B 2, C at most 4, D at most 5.
+"""The four pipeline conditions. Calls per unit: A 1, B 2, C at most 4, D at most 5.
 
 A  one-shot generation
 B  plan (requirement interpretation and test plan), then generate

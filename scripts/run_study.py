@@ -17,7 +17,7 @@ Test the harness offline, with no model and no cost:
 import argparse, hashlib, json, re, sys
 from pathlib import Path
 
-import agent, evaluate, llm
+import evaluate, llm, pipeline
 
 
 def account_check(profile, region, expect):
@@ -38,7 +38,7 @@ def mock_responder(prompt, ctx):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--units", default="data/units_pilot.json")
-    ap.add_argument("--conditions", nargs="+", default=list(agent.CONDITIONS))
+    ap.add_argument("--conditions", nargs="+", default=list(pipeline.CONDITIONS))
     ap.add_argument("--models", nargs="+", default=["us.amazon.nova-lite-v1:0"])
     ap.add_argument("--no-temperature-models", nargs="*", default=["us.anthropic.claude-sonnet-5"])
     ap.add_argument("--profile")
@@ -78,7 +78,7 @@ def main():
                 if key in done:
                     continue
                 try:
-                    code, calls, repairs = agent.run_condition(cond, unit, backend)
+                    code, calls, repairs = pipeline.run_condition(cond, unit, backend)
                 except llm.BudgetExceeded as e:
                     print("STOP:", e)
                     return

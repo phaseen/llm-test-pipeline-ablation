@@ -10,7 +10,7 @@ sys.path.insert(0, str(HERE.parent / "scripts"))
 sys.path.insert(0, str(HERE))
 os.environ["PYTHONPATH"] = str(HERE) + os.pathsep + os.environ.get("PYTHONPATH", "")
 
-import agent, evaluate, llm, mutate, subjects  # noqa: E402
+import evaluate, llm, mutate, pipeline, subjects  # noqa: E402
 
 GOOD = '''import pytest
 from toymod import clamp
@@ -68,13 +68,13 @@ def test_unit_selection():
 def test_condition_call_counts():
     u = unit()
     for cond, calls, repairs in (("A", 1, 0), ("B", 2, 0), ("C", 2, 1), ("D", 3, 1)):
-        _, got, rep = agent.run_condition(cond, u, llm.Mock(responder))
+        _, got, rep = pipeline.run_condition(cond, u, llm.Mock(responder))
         assert (len(got), rep) == (calls, repairs), cond
 
 
 def test_evaluation_measures():
     u = unit()
-    code, _, _ = agent.run_condition("C", u, llm.Mock(responder))
+    code, _, _ = pipeline.run_condition("C", u, llm.Mock(responder))
     m = evaluate.evaluate(u, code, jobs=2)
     assert m["n_accepted"] == 6 and m["n_flaky"] == 0
     assert m["line_cov"] == 1.0
@@ -84,7 +84,7 @@ def test_evaluation_measures():
 
 def test_failing_test_is_not_accepted():
     u = unit()
-    code, _, _ = agent.run_condition("A", u, llm.Mock(responder))  # contains the wrong test
+    code, _, _ = pipeline.run_condition("A", u, llm.Mock(responder))  # contains the wrong test
     m = evaluate.evaluate(u, code, jobs=2)
     assert m["n_collected"] == 7 and m["n_accepted"] == 6
 

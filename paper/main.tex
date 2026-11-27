@@ -6,7 +6,7 @@
 \usepackage{graphicx}
 \usepackage[hidelinks]{hyperref}
 
-\title{Which Stages of an LLM Test Agent Matter?\\A Modular Framework and an Ablation on Public Python Libraries}
+\title{Execution Feedback Beats Planning in LLM Unit-Test Generation:\\An Ablation on 36 Public Python Functions}
 \author{Haseena Begum Peddapiran\\Independent Researcher, USA\\\texttt{phaseen@gmail.com}}
 \date{}
 
@@ -14,9 +14,9 @@
 \maketitle
 
 \begin{abstract}
-Large language models can write unit tests, and many teams now wrap them in agents that interpret
-requirements, plan tests, generate code, run it and repair failures. Which of these stages earns its
-cost is rarely measured. We describe a modular framework for an LLM test agent and ablate its stages on 36
+Large language models can write unit tests, and many teams now wrap them in pipelines that
+plan tests, generate code, run it and repair failures. Which of these stages earns its
+cost is rarely measured. We ablate the stages of an LLM unit-test generation pipeline on 36
 public Python functions with two models, a low-cost model (Amazon Nova Lite) and a stronger one (Claude Sonnet).
 The four conditions are one-shot generation, planning before generation, execution feedback with repair, and
 planning plus repair. We measure accepted tests, line and branch coverage, mutation score and tokens per accepted test.
@@ -34,11 +34,10 @@ Teams that adopt LLM-based test generation soon add structure around the model: 
 the requirement, a step that plans cases, a step that runs the tests and a loop that repairs them.
 Each step adds model calls, latency and engineering effort. Evidence for which steps matter is thin,
 and it is often reported with coverage alone, which says little about whether the tests would catch a fault.
-This paper makes three contributions.
+This paper makes two contributions.
 \begin{itemize}
-\item A modular framework for an LLM test agent with explicit artifacts, bounded loops and deterministic checks (Section~\ref{sec:framework}).
-\item An open reference implementation and an ablation of its stages on public Python libraries, measured with coverage, mutation score and token cost (Sections~\ref{sec:design} and~\ref{sec:results}).
-\item A fully committed artifact in which every number in the paper traces to a result file.
+\item A controlled ablation of planning and execution-feedback repair, with the same subjects, models and measures in every condition, on public Python libraries (Sections~\ref{sec:design} and~\ref{sec:results}). The measures are coverage, mutation score and token cost.
+\item An open implementation and a committed artifact in which every number in the paper traces to a result file.
 \end{itemize}
 
 \section{Background and Related Work}
@@ -49,33 +48,14 @@ ChatUniTest wraps generation in a pipeline with validation and repair~\cite{chen
 Teaching a model to debug its own output from execution results improves code generation~\cite{chen2023selfdebug}.
 Code-generation benchmarks judge programs by executing tests~\cite{chen2021humaneval}. We measure test
 quality by mutation score, the classic fault-detection proxy~\cite{jia2011mutation}, in addition to coverage.
-Our contribution relative to this work is a controlled ablation of the stages of one agent, with the same
+Our contribution relative to this work is a controlled ablation of the stages of one pipeline, with the same
 subjects, models and measures across all conditions, rather than a new generator.
 
-\section{A Modular Framework for LLM Test Agents}\label{sec:framework}
-The framework has four stages. Each stage produces an artifact that the next stage consumes, so a
-reviewer can inspect it and a deterministic check can gate it.
-\begin{table}[h]
-\centering
-\small
-\begin{tabular}{@{}p{3.3cm}p{3cm}p{3.6cm}p{4cm}@{}}
-\toprule
-Stage & Input & Output artifact & Control\\
-\midrule
-1. Requirement interpretation & requirement text or docstring & list of testable obligations & unresolved ambiguity is flagged, not guessed\\
-2. Test planning & obligations, code & numbered cases with inputs and expected results & plan reviewed before code is written\\
-3. Test generation & plan, code & runnable test file & static screen of imports and calls\\
-4. Execution and repair & test file, run output & corrected test file & bounded number of repairs\\
-\bottomrule
-\end{tabular}
-\caption{The four stages, their artifacts and controls.}\label{tab:stages}
-\end{table}
-In the reference implementation, stages 1 and 2 are one model call, the plan, because the requirement for a library
-function is its signature and docstring. We therefore ablate three components: the plan (stages 1 and 2), generation
-(stage 3, present in every condition) and repair (stage 4). Table~\ref{tab:stages} describes the framework design. The reference implementation realizes the plan and repair stages and the static screen; it has no human review of the plan and does not stop to flag ambiguity, so those two controls are part of the design and were not exercised in the ablation.
+\section{The Pipeline}\label{sec:framework}
+The pipeline has up to three model stages around a deterministic harness. The plan stage reads the function and its docstring, which stand for the requirement, and writes numbered test cases with inputs and expected results. The generation stage writes a runnable test file, with or without the plan. The repair stage runs the file, and if any test fails it sends the failing output back to the model for a corrected file, up to three times.
 Generated test files are screened before they run: only a short list of standard-library imports and the subject library may
 be imported, and calls such as \texttt{open}, \texttt{eval}, \texttt{exec} and \texttt{input} are refused. A refused file, or one that does not parse, is scored as unsafe
-and counts as zero accepted tests. The repair loop runs the whole file, stops when it passes or after three repairs, and feeds the failing output back to the model.
+and counts as zero accepted tests. The plan and repair stages are the two components we ablate; generation and the static screen are present in every condition.
 
 \section{Study Design}\label{sec:design}
 \textbf{Research questions.} RQ1: does planning raise test quality? RQ2: does execution feedback with
@@ -129,12 +109,12 @@ We report intervals and make no significance claims beyond them; the Sonnet resu
 \textbf{Scoring of failures.} Unsafe or empty runs count as zero, which penalizes conditions in which a model more often produces an unusable file.
 
 \section{Conclusion}
-In this ablation of an LLM test agent on 36 public Python functions, the stage that raised mutation score was execution feedback with repair, especially after planning; planning alone raised the count of accepted tests but not fault detection.
+In this ablation of an LLM unit-test generation pipeline on 36 public Python functions, the stage that raised mutation score was execution feedback with repair, especially after planning; planning alone raised the count of accepted tests but not fault detection.
 The gain was clear for a low-cost model (0.71 to 0.87) and small for a stronger one (0.88 to 0.95), at four to seven times the tokens per accepted test.
 The results are a measured pilot with few mutants per function. The implementation, the 36 units, every generated test file and every result are public so that others can extend the study.
 
 \section*{Data Availability}
-Code, data and results: \url{https://github.com/phaseen/qa-agent-component-study}. The generated tests and model calls for every run are in \texttt{data/raw}; \texttt{scripts/make\_tables.py} produces every table in this paper from \texttt{results/runs\_all.jsonl}.
+Code, data and results: \url{https://github.com/phaseen/llm-test-pipeline-ablation}. The generated tests and model calls for every run are in \texttt{data/raw}; \texttt{scripts/make\_tables.py} produces every table in this paper from \texttt{results/runs\_all.jsonl}.
 
 \section*{Use of AI}
 \textbf{[AUTHOR TO CONFIRM BEFORE SUBMISSION]} The study design, the choice of subjects and the interpretation of the results are the author's. Kiro, an AI coding assistant, was used to write the experiment harness code and a first draft of this text, and the author reviewed and edited both. The study evaluates Amazon Nova Lite and Claude Sonnet, which generated the test files that are the subject of the study. The author takes responsibility for the content.

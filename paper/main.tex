@@ -68,13 +68,13 @@ Stage & Input & Output artifact & Control\\
 4. Execution and repair & test file, run output & corrected test file & bounded number of repairs\\
 \bottomrule
 \end{tabular}
-\caption{The four stages, their artifacts and controls.}
+\caption{The four stages, their artifacts and controls.}\label{tab:stages}
 \end{table}
 In the reference implementation, stages 1 and 2 are one model call, the plan, because the requirement for a library
 function is its signature and docstring. We therefore ablate three components: the plan (stages 1 and 2), generation
-(stage 3, present in every condition) and repair (stage 4). The deterministic controls are part of the harness in every condition.
+(stage 3, present in every condition) and repair (stage 4). Table~\ref{tab:stages} describes the framework design. The reference implementation realizes the plan and repair stages and the static screen; it has no human review of the plan and does not stop to flag ambiguity, so those two controls are part of the design and were not exercised in the ablation.
 Generated test files are screened before they run: only a short list of standard-library imports and the subject library may
-be imported, and calls such as \texttt{open}, \texttt{eval}, \texttt{exec} and \texttt{input} are refused. A refused file is scored as unsafe
+be imported, and calls such as \texttt{open}, \texttt{eval}, \texttt{exec} and \texttt{input} are refused. A refused file, or one that does not parse, is scored as unsafe
 and counts as zero accepted tests. The repair loop runs the whole file, stops when it passes or after three repairs, and feeds the failing output back to the model.
 
 \section{Study Design}\label{sec:design}
@@ -103,7 +103,7 @@ or in which no test was accepted are included with a mutation score of zero.
 
 \section{Results}\label{sec:results}
 Table~\ref{tab:main} gives the per-condition means and Table~\ref{tab:paired} the paired differences. All 288 runs (36 units, 2 models, 4 conditions) completed.
-Eleven runs were refused by the static screen and 22 runs ended with no accepted test.
+Eleven runs were refused by the static screen or failed to parse, and 22 runs ended with no accepted test (including those 11).
 \input{tables.tex}
 
 \textbf{Planning (RQ1).} Planning alone does not raise the mutation score. The paired difference B$-$A is $+0.05$ for Nova Lite ($[-0.09, +0.18]$) and $-0.05$ for Sonnet ($[-0.19, +0.09]$). Planning does raise the number

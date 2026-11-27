@@ -4,8 +4,11 @@
 Resumable (finished unit/condition/model triples are skipped). A hard cap on model calls is stored on
 disk and enforced before every call. Run it from YOUR OWN (personal) AWS account:
 
-  python scripts/run_study.py --profile <personal-profile> --expect-account <12-digit-account-id> \
+  python scripts/run_study.py --expect-account <12-digit-account-id> \
       --region us-east-1 --models us.amazon.nova-lite-v1:0 --units data/units_pilot.json --max-calls 150
+
+--profile <name> is optional. Without it the default credentials of your terminal are used (environment
+variables or the default profile). The account id check applies either way.
 
 Test the harness offline, with no model and no cost:
 
@@ -60,8 +63,9 @@ def main():
 
     budget = llm.Budget(out.parent / ("mock_call_count.json" if a.mock else "call_count.json"), a.max_calls)
     if not a.mock:
-        if not (a.profile and a.expect_account):
-            sys.exit("Real runs need --profile and --expect-account (your personal AWS account id).")
+        if not a.expect_account:
+            sys.exit("Real runs need --expect-account (the 12-digit id of YOUR OWN AWS account). "
+                     "--profile is optional: without it, the default AWS credentials of your terminal are used.")
         account_check(a.profile, a.region, a.expect_account)
 
     for model in (["mock"] if a.mock else a.models):

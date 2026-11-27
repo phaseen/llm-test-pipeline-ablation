@@ -11,7 +11,9 @@ Status: harness complete and tested with a mock model. Pilot not yet run. See `S
     pip install -r requirements.txt
     make test
     make units
-    python scripts/run_study.py --profile YOUR_PERSONAL_PROFILE --expect-account YOUR_12_DIGIT_ACCOUNT_ID --region us-east-1 --models us.amazon.nova-lite-v1:0 --units data/units_pilot.json --max-calls 150
+    python scripts/run_study.py --expect-account YOUR_12_DIGIT_ACCOUNT_ID --region us-east-1 --models us.amazon.nova-lite-v1:0 --units data/units_pilot.json --max-calls 150
+
+Add `--profile NAME` only if you want a named AWS profile; otherwise your terminal's default credentials are used.
     make analyze
 
 `make test` runs 7 harness tests with a mock model and costs nothing. `make units` selects the 12 pilot

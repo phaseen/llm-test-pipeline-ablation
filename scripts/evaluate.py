@@ -21,6 +21,16 @@ TIMEOUT = 60
 MUT_TIMEOUT = 30
 
 
+def resolve_file(unit: dict) -> str:
+    """Units store the source file relative to site-packages; resolve it in the current environment."""
+    import importlib.util
+    f = Path(unit["file"])
+    if f.is_absolute():
+        return str(f)
+    spec = importlib.util.find_spec(f.parts[0])
+    return str(Path(next(iter(spec.submodule_search_locations)) ).parent / f)
+
+
 def check_safe(code: str, unit: dict):
     try:
         tree = ast.parse(code)
@@ -92,6 +102,7 @@ def _span_cov(f, span):
 
 
 def evaluate(unit: dict, code: str, jobs: int = 4, max_mutants: int = 30):
+    unit = dict(unit, file=resolve_file(unit))
     res = {"n_collected": 0, "n_accepted": 0, "n_flaky": 0, "line_cov": None, "branch_cov": None,
            "n_mutants": 0, "killed": 0, "mutation_score": 0.0, "unsafe": False, "error": ""}
     ok, why = check_safe(code, unit)

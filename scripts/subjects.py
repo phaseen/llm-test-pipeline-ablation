@@ -79,7 +79,7 @@ def candidates(modname: str):
         has_doc = isinstance(node.body[0], ast.Expr)
         body_start = node.body[1].lineno if has_doc and len(node.body) > 1 else node.body[0].lineno
         out.append({
-            "id": f"{modname}.{node.name}", "module": modname, "name": node.name, "file": str(path),
+            "id": f"{modname}.{node.name}", "module": modname, "name": node.name, "file": str(path).split("site-packages/", 1)[-1],
             "lineno": node.lineno, "end_lineno": node.end_lineno, "body_start": body_start,
             "n_lines": n_lines, "docstring": stripped, "shown_source": shown_source(node, stripped),
             "original_source": ast.get_source_segment(src, node),

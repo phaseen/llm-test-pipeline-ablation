@@ -294,7 +294,7 @@
  "provenance": {
   "schema": "https://github.com/ASSERT-KTH/assert-research-agent/blob/main/schemas/provenance-v1.json",
   "command": [
-   "/Users/peddh/.kiro/crew/scratch/01be5caa/qa_venv/bin/python",
+   "/Users/peddh/.kiro/crew/scratch/39deb444/pv/bin/python",
    "scripts/make_tables.py"
   ],
   "cwd": ".",
@@ -304,8 +304,8 @@
     "sha256": "562a2f61c5af079e24e87ff058e5df65fd19db3960bbb95cebef243c05d23165"
    }
   ],
-  "commit": "feb4e5716d9ad579fa1d1fa0ac77053dbd89e18d",
-  "now": "2026-11-27T06:49:01+00:00",
+  "commit": "eff4c466ae34fb8c1daaba87d58425dde39049d9",
+  "now": "2026-11-28T23:49:37+00:00",
   "osaudit": "0.7.0"
  }
 }

@@ -33,7 +33,7 @@ def fig_mutation():
     ax.set_xticks(range(4))
     ax.set_xticklabels([LABELS[c] for c in CONDS], rotation=15)
     ax.set_ylabel("Mutation score")
-    ax.set_ylim(0.4, 1.02)
+    ax.set_ylim(0.4, 1.12)
     ax.legend(frameon=False, loc="upper left", ncol=2)
     fig.tight_layout()
     fig.savefig(OUT / "fig_mutation.pdf")
@@ -52,7 +52,7 @@ def fig_tradeoff():
     ax.set_xscale("log")
     ax.set_xlabel("Tokens per accepted test (log scale)")
     ax.set_ylabel("Mutation score")
-    ax.legend(frameon=False, loc="lower right")
+    ax.legend(frameon=False, loc="upper right")
     fig.tight_layout()
     fig.savefig(OUT / "fig_tradeoff.pdf")
     plt.close(fig)
@@ -62,7 +62,7 @@ def fig_forest():
     contrasts = ["B_A", "C_A", "D_A", "D_B", "D_C"]
     names = {"B_A": "Plan vs one-shot (B$-$A)", "C_A": "Repair vs one-shot (C$-$A)",
              "D_A": "Both vs one-shot (D$-$A)", "D_B": "Both vs plan (D$-$B)", "D_C": "Both vs repair (D$-$C)"}
-    fig, ax = plt.subplots(figsize=(3.4, 2.7))
+    fig, ax = plt.subplots(figsize=(3.6, 2.8))
     n = len(contrasts)
     for k, (key, name, col) in enumerate(MODELS):
         for i, c in enumerate(contrasts):
@@ -74,8 +74,8 @@ def fig_forest():
     ax.axvline(0.10, color="gray", lw=0.7, ls="--")
     ax.set_yticks([n - i for i in range(n)])
     ax.set_yticklabels([names[c] for c in contrasts])
-    ax.set_xlabel("Paired difference in mutation score (95% interval)")
-    ax.legend(frameon=False, loc="lower right")
+    ax.set_xlabel("Mutation score difference (95% CI)")
+    ax.legend(frameon=False, loc="lower left", bbox_to_anchor=(0.0, 0.0))
     fig.tight_layout()
     fig.savefig(OUT / "fig_forest.pdf")
     plt.close(fig)

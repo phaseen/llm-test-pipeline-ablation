@@ -75,15 +75,15 @@ and counts as zero accepted tests. The plan and repair stages are the two compon
 \node[abl, right=of src] (plan) {Plan\\(B, D)};
 \node[box, right=of plan] (gen) {Generate\\(A--D)};
 \node[box, right=of gen] (run) {Run tests\\3 reruns};
-\node[abl, below=7mm of run] (rep) {Repair\\$\le$ 3 times (C, D)};
+\node[abl, below=9mm of run] (rep) {Repair\\$\le$ 3 times (C, D)};
 \node[box, right=of run] (score) {Coverage,\\mutation\\score};
 \draw[arr] (src) -- (plan);
 \draw[arr] (plan) -- (gen);
 \draw[arr, dashed] (src.south) |- ++(0,-5mm) -| (gen.south);
 \draw[arr] (gen) -- (run);
 \draw[arr] (run) -- (score);
-\draw[arr] (run.south) -- (rep.north);
-\draw[arr] (rep.west) -| ([xshift=-3mm]run.south west) |- (run.west) ;
+\draw[arr] ([xshift=-4mm]run.south) -- node[left, font=\scriptsize]{fail} ([xshift=-4mm]rep.north);
+\draw[arr] ([xshift=4mm]rep.north) -- node[right, font=\scriptsize]{fix} ([xshift=4mm]run.south);
 \end{tikzpicture}
 \caption{The pipeline. Dashed orange stages are the two components we ablate: planning (conditions B and D) and execution feedback with repair (C and D). Condition A is generation alone.}
 \label{fig:pipeline}

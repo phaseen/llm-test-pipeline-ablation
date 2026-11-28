@@ -75,7 +75,7 @@ def fig_forest():
     ax.set_yticks([n - i for i in range(n)])
     ax.set_yticklabels([names[c] for c in contrasts])
     ax.set_xlabel("Mutation score difference (95% CI)")
-    ax.legend(frameon=False, loc="lower left", bbox_to_anchor=(0.0, 0.0))
+    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.35, 1.0), ncol=2)
     fig.tight_layout()
     fig.savefig(OUT / "fig_forest.pdf")
     plt.close(fig)

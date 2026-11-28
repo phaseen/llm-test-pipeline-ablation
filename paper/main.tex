@@ -5,6 +5,8 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
 
 \title{Execution Feedback Beats Planning in LLM Unit-Test Generation:\\An Ablation on 36 Public Python Functions}
 \author{Haseena Begum Peddapiran\\Independent Researcher, USA\\\texttt{phaseen@gmail.com}}
@@ -39,6 +41,12 @@ This paper makes two contributions.
 \item A controlled ablation of planning and execution-feedback repair, with the same subjects, models and measures in every condition, on public Python libraries (Sections~\ref{sec:design} and~\ref{sec:results}). The measures are coverage, mutation score and token cost.
 \item An open implementation and a committed artifact in which every number in the paper traces to a result file.
 \end{itemize}
+\textbf{Findings at a glance.}
+\begin{itemize}
+\item \emph{Repair carries the gain.} Execution feedback with repair raises the mutation score of the low-cost model from 0.71 to 0.87 and of the stronger model from 0.88 to 0.95.
+\item \emph{Planning alone does not help fault detection.} It changes the mutation score by +0.05 for one model and $-0.05$ for the other, within the noise, although it adds accepted tests for the low-cost model.
+\item \emph{Quality has a price.} The full pipeline costs about seven times the tokens per accepted test for the low-cost model and four times for the stronger one.
+\end{itemize}
 
 \section{Background and Related Work}
 Surveys cover the use of LLMs across the testing process~\cite{wang2024survey}. Empirical work shows
@@ -56,6 +64,30 @@ The pipeline has up to three model stages around a deterministic harness. The pl
 Generated test files are screened before they run: only a short list of standard-library imports and the subject library may
 be imported, and calls such as \texttt{open}, \texttt{eval}, \texttt{exec} and \texttt{input} are refused. A refused file, or one that does not parse, is scored as unsafe
 and counts as zero accepted tests. The plan and repair stages are the two components we ablate; generation and the static screen are present in every condition.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=5mm and 4mm, every node/.style={font=\small},
+  box/.style={draw, rounded corners=2pt, minimum height=8mm, minimum width=19mm, align=center, fill=gray!8},
+  abl/.style={box, dashed, fill=orange!14},
+  arr/.style={-{Latex[length=2mm]}, thick}]
+\node[box] (src) {Function +\\docstring};
+\node[abl, right=of src] (plan) {Plan\\(B, D)};
+\node[box, right=of plan] (gen) {Generate\\(A--D)};
+\node[box, right=of gen] (run) {Run tests\\3 reruns};
+\node[abl, below=7mm of run] (rep) {Repair\\$\le$ 3 times (C, D)};
+\node[box, right=of run] (score) {Coverage,\\mutation\\score};
+\draw[arr] (src) -- (plan);
+\draw[arr] (plan) -- (gen);
+\draw[arr, dashed] (src.south) |- ++(0,-5mm) -| (gen.south);
+\draw[arr] (gen) -- (run);
+\draw[arr] (run) -- (score);
+\draw[arr] (run.south) -- (rep.north);
+\draw[arr] (rep.west) -| ([xshift=-3mm]run.south west) |- (run.west) ;
+\end{tikzpicture}
+\caption{The pipeline. Dashed orange stages are the two components we ablate: planning (conditions B and D) and execution feedback with repair (C and D). Condition A is generation alone.}
+\label{fig:pipeline}
+\end{figure}
 
 \section{Study Design}\label{sec:design}
 \textbf{Research questions.} RQ1: does planning raise test quality? RQ2: does execution feedback with
@@ -82,9 +114,25 @@ continue only if some stage changes mutation score by ten points or more. The pi
 or in which no test was accepted are included with a mutation score of zero.
 
 \section{Results}\label{sec:results}
-Table~\ref{tab:main} gives the per-condition means and Table~\ref{tab:paired} the paired differences. All 288 runs (36 units, 2 models, 4 conditions) completed.
+Table~\ref{tab:main} gives the per-condition means and Table~\ref{tab:paired} the paired differences; Figures~\ref{fig:main} and~\ref{fig:forest} show them. All 288 runs (36 units, 2 models, 4 conditions) completed.
 Eleven runs were refused by the static screen or failed to parse, and 22 runs ended with no accepted test (including those 11).
 \input{tables.tex}
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.49\textwidth]{figures/fig_mutation.pdf}\hfill
+\includegraphics[width=0.49\textwidth]{figures/fig_tradeoff.pdf}
+\caption{Left: mean mutation score per condition with 95\% bootstrap intervals over units. Right: mutation score against tokens per accepted test (log scale); letters mark the conditions A to D. Stronger scores cost more tokens, and one-shot Sonnet sits at the top left.}
+\label{fig:main}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig_forest.pdf}
+\caption{Paired differences in mutation score between conditions, with 95\% intervals. The solid line marks no difference and the dashed line marks the ten-point rule fixed before the study. Only the full pipeline for the low-cost model has an interval that excludes zero and reaches past the dashed line.}
+\label{fig:forest}
+\end{figure}
 
 \textbf{Planning (RQ1).} Planning alone does not raise the mutation score. The paired difference B$-$A is $+0.05$ for Nova Lite ($[-0.09, +0.18]$) and $-0.05$ for Sonnet ($[-0.19, +0.09]$). Planning does raise the number
 of accepted tests for the low-cost model, by 3.7 per unit ($[+1.6, +5.6]$), so it makes the model write more tests that pass without making the tests catch more faults.

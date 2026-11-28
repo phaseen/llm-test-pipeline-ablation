@@ -34,7 +34,7 @@ def main():
     nums["median_mutants"] = sorted(mut)[len(mut) // 2]
     nums["units_with_fewer_than_5_mutants"] = len({r["unit"] for r in rows if r["n_mutants"] < 5})
 
-    t1 = ["\\begin{table}[t]", "\\centering", "\\small",
+    t1 = ["\\begin{table}[t]", "\\centering", "\\footnotesize\\setlength{\\tabcolsep}{3pt}",
           "\\begin{tabular}{@{}llrrrrrr@{}}", "\\toprule",
           "Model & Cond. & Accepted & Line cov. & Branch cov. & Mutation score [95\\% CI] & Calls & Tokens/accepted\\\\",
           "\\midrule"]

@@ -106,8 +106,8 @@ def main():
             for c in CONDS:
                 d = [r for r in by[(m, c)].values() if r["unit"].split(".")[0] == L]
                 nums.setdefault("lib", {}).setdefault(key, {}).setdefault(L, {})[c] = {
-                    "mut": sum(r["mutation_score"] for r in d) / len(d), "n": len(d)}
-                cells.append(f"{nums['lib'][key][L][c]['mut']:.2f}")
+                    "mut_pt": round(100 * sum(r["mutation_score"] for r in d) / len(d)), "n": len(d)}
+                cells.append(f"{nums['lib'][key][L][c]['mut_pt']}")
             n_units = nums["lib"][key][L]["A"]["n"]
             t3.append(f"{NAMES[m] if L == 'toolz' else ''} & {Lname} & {n_units} & " + " & ".join(cells) + "\\\\")
         for c in CONDS:
@@ -117,28 +117,28 @@ def main():
             rep = {f"r{k}": sum(1 for r in d if r["repairs"] == k) for k in range(4)}
             rep["mean"] = sum(r["repairs"] for r in d) / len(d)
             nums.setdefault("rep", {}).setdefault(key, {})[c] = rep
-            out = {"allpass": allpass, "share": sum(shares) / len(shares), "unsafe": sum(bool(r["unsafe"]) for r in d),
+            out = {"allpass": allpass, "share_pt": round(100 * sum(shares) / len(shares)), "unsafe": sum(bool(r["unsafe"]) for r in d),
                    "zeroacc": sum(r["n_accepted"] == 0 for r in d),
                    "ceiling": sum(r["mutation_score"] >= 0.999 for r in d)}
             nums.setdefault("out", {}).setdefault(key, {})[c] = out
             if c in ("C", "D"):
                 t4.append(f"{NAMES[m] if c == 'C' else ''} & {c} & {rep['r0']} & {rep['r1']} & {rep['r2']} & {rep['r3']} "
                           f"& {rep['mean']:.2f}\\\\")
-            t5.append(f"{NAMES[m] if c == 'A' else ''} & {c} & {allpass} & {out['share']:.2f} & {out['unsafe']} & "
+            t5.append(f"{NAMES[m] if c == 'A' else ''} & {c} & {allpass} & {out['share_pt']} & {out['unsafe']} & "
                       f"{out['zeroacc']} & {out['ceiling']}\\\\")
         if mi < len(models) - 1:
             for t in (t3, t4, t5):
                 t.append("\\midrule")
     t3 += ["\\bottomrule", "\\end{tabular}",
-           "\\caption{Mean mutation score by library, condition and model. Units: functions drawn from each library.}",
+           "\\caption{Mean mutation score by library, condition and model, in points out of 100. Units: functions drawn from each library.}",
            "\\label{tab:lib}", "\\end{table}"]
     t4 += ["\\bottomrule", "\\end{tabular}",
            "\\caption{Number of runs (of 36) that used 0, 1, 2 or 3 repairs, and the mean number of repairs per run.}",
            "\\label{tab:repair}", "\\end{table}"]
     t5 += ["\\bottomrule", "\\end{tabular}",
            "\\caption{Outcome of the generated test files, as run counts out of 36 except the share. All tests pass: every "
-           "collected test was accepted. Share accepted: accepted divided by collected tests, averaged over runs with at "
-           "least one test. Refused file: rejected by the static screen or did not parse. Score at ceiling: mutation score of 1.0.}",
+           "collected test was accepted. Share accepted: accepted divided by collected tests, in points out of 100, averaged over runs with at "
+           "least one test. Refused file: rejected by the static screen or did not parse. Score at ceiling: mutation score of 1.0 (counts).}",
            "\\label{tab:outcome}", "\\end{table}"]
     (OUT / "tables_extra.tex").write_text("\n".join(t3) + "\n\n" + "\n".join(t4) + "\n\n" + "\n".join(t5) + "\n")
     (OUT / "tables.tex").write_text("\n".join(t1) + "\n\n" + "\n".join(t2) + "\n")

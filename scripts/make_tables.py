@@ -144,6 +144,24 @@ def main():
     (OUT / "tables.tex").write_text("\n".join(t1) + "\n\n" + "\n".join(t2) + "\n")
     nums["magnitude"] = {k: {kk: {kkk: abs(vvv) for kkk, vvv in vv.items()} for kk, vv in v.items()}
                          for k, v in nums["diff"].items()}
+    flat = []
+
+    def walk(prefix, obj):
+        if isinstance(obj, dict):
+            for k, v in obj.items():
+                if k not in ("magnitude", "provenance"):
+                    walk(prefix + [str(k)], v)
+        elif isinstance(obj, (int, float)) and not isinstance(obj, bool):
+            flat.append((".".join(prefix), obj))
+
+    walk([], nums)
+    lines = ["quantity,exact,rounded_1,rounded_2,rounded_3"]
+    for key, val in flat:
+        if isinstance(val, float):
+            lines.append(f"{key},{val!r},{val:.1f},{val:.2f},{val:.3f}")
+        else:
+            lines.append(f"{key},{val},{val},{val},{val}")
+    (Path("results") / "paper_values.csv").write_text("\n".join(lines) + "\n")
     print(json.dumps(nums, indent=1))
 
 if __name__ == "__main__":

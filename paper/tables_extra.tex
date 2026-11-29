@@ -5,16 +5,16 @@
 \toprule
 Model & Library & Units & A & B & C & D\\
 \midrule
-Nova Lite & toolz & 12 & 0.71 & 0.78 & 0.90 & 0.96\\
- & more-itertools & 11 & 0.68 & 0.61 & 0.61 & 0.70\\
- & boltons & 13 & 0.74 & 0.86 & 0.91 & 0.92\\
+Nova Lite & toolz & 12 & 71 & 78 & 90 & 96\\
+ & more-itertools & 11 & 68 & 61 & 61 & 70\\
+ & boltons & 13 & 74 & 86 & 91 & 92\\
 \midrule
-Claude Sonnet & toolz & 12 & 0.98 & 0.92 & 0.98 & 1.00\\
- & more-itertools & 11 & 0.75 & 0.66 & 0.83 & 0.84\\
- & boltons & 13 & 0.90 & 0.91 & 0.91 & 0.99\\
+Claude Sonnet & toolz & 12 & 98 & 92 & 98 & 100\\
+ & more-itertools & 11 & 75 & 66 & 83 & 84\\
+ & boltons & 13 & 90 & 91 & 91 & 99\\
 \bottomrule
 \end{tabular}
-\caption{Mean mutation score by library, condition and model. Units: functions drawn from each library.}
+\caption{Mean mutation score by library, condition and model, in points out of 100. Units: functions drawn from each library.}
 \label{tab:lib}
 \end{table}
 
@@ -43,17 +43,17 @@ Claude Sonnet & C & 29 & 5 & 1 & 1 & 0.28\\
 \toprule
 Model & Cond. & All tests pass & Share accepted & Refused file & No accepted test & Score at ceiling\\
 \midrule
-Nova Lite & A & 6 & 0.67 & 2 & 7 & 20\\
- & B & 4 & 0.64 & 2 & 5 & 20\\
- & C & 13 & 0.75 & 0 & 2 & 24\\
- & D & 11 & 0.72 & 0 & 1 & 22\\
+Nova Lite & A & 6 & 67 & 2 & 7 & 20\\
+ & B & 4 & 64 & 2 & 5 & 20\\
+ & C & 13 & 75 & 0 & 2 & 24\\
+ & D & 11 & 72 & 0 & 1 & 22\\
 \midrule
-Claude Sonnet & A & 27 & 0.97 & 2 & 2 & 28\\
- & B & 29 & 0.99 & 4 & 4 & 28\\
- & C & 35 & 1.00 & 1 & 1 & 29\\
- & D & 36 & 1.00 & 0 & 0 & 32\\
+Claude Sonnet & A & 27 & 97 & 2 & 2 & 28\\
+ & B & 29 & 99 & 4 & 4 & 28\\
+ & C & 35 & 100 & 1 & 1 & 29\\
+ & D & 36 & 100 & 0 & 0 & 32\\
 \bottomrule
 \end{tabular}
-\caption{Outcome of the generated test files, as run counts out of 36 except the share. All tests pass: every collected test was accepted. Share accepted: accepted divided by collected tests, averaged over runs with at least one test. Refused file: rejected by the static screen or did not parse. Score at ceiling: mutation score of 1.0.}
+\caption{Outcome of the generated test files, as run counts out of 36 except the share. All tests pass: every collected test was accepted. Share accepted: accepted divided by collected tests, in points out of 100, averaged over runs with at least one test. Refused file: rejected by the static screen or did not parse. Score at ceiling: mutation score of 1.0 (counts).}
 \label{tab:outcome}
 \end{table}

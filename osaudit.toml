@@ -18,18 +18,8 @@ reason = "minimum docstring length of the unit selection rule, fixed in STUDY_DE
 cite = "STUDY_DESIGN.md"
 
 [[numbers.allow]]
-value = "24"
-reason = "number of units drawn after the pilot, from data/units_extra.json"
-cite = "STUDY_DESIGN.md"
-
-[[numbers.allow]]
 value = "4000"
 reason = "output token limit per model call, set in scripts/run_study.py"
-cite = "STUDY_DESIGN.md"
-
-[[numbers.allow]]
-value = "5"
-reason = "maximum model calls of condition D, fixed in scripts/pipeline.py"
 cite = "STUDY_DESIGN.md"
 
 [[numbers.derive]]
@@ -39,8 +29,3 @@ expr = "paper_numbers.units_with_fewer_than_5_mutants"
 [[numbers.derive]]
 value = "6"
 expr = "paper_numbers.n_units - paper_numbers.units_with_fewer_than_5_mutants"
-
-[[numbers.allow]]
-value = "12"
-reason = "size of the first pilot sample, fixed in STUDY_DESIGN.md"
-cite = "STUDY_DESIGN.md"

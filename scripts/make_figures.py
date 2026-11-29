@@ -81,7 +81,31 @@ def fig_forest():
     plt.close(fig)
 
 
+def fig_perunit():
+    import random
+    rows = [json.loads(x) for x in Path("results/runs_all.jsonl").read_text().splitlines() if x.strip()]
+    ids = {"nova": "us.amazon.nova-lite-v1:0", "sonnet": "us.anthropic.claude-sonnet-5"}
+    rng = random.Random(3)
+    fig, axes = plt.subplots(1, 2, figsize=(6.4, 2.9), sharey=True)
+    for ax, (key, name, col) in zip(axes, MODELS):
+        a = {r["unit"]: r["mutation_score"] for r in rows if r["model"] == ids[key] and r["condition"] == "A"}
+        d = {r["unit"]: r["mutation_score"] for r in rows if r["model"] == ids[key] and r["condition"] == "D"}
+        xs = [a[u] + rng.uniform(-0.015, 0.015) for u in a]
+        ys = [d[u] + rng.uniform(-0.015, 0.015) for u in a]
+        ax.plot([0, 1], [0, 1], color="gray", lw=0.7, ls="--")
+        ax.scatter(xs, ys, color=col, s=14, alpha=0.7)
+        ax.set_title(name)
+        ax.set_xlabel("One-shot (A)")
+        ax.set_xlim(-0.05, 1.05)
+        ax.set_ylim(-0.05, 1.05)
+    axes[0].set_ylabel("Plan + repair (D)")
+    fig.tight_layout()
+    fig.savefig(OUT / "fig_perunit.pdf")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
+    fig_perunit()
     fig_mutation()
     fig_tradeoff()
     fig_forest()

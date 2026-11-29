@@ -54,7 +54,7 @@ that LLMs can generate useful unit tests but need execution feedback and repair~
 CodaMosa combines an LLM with search-based testing to escape coverage plateaus~\cite{lemieux2023}, and
 ChatUniTest wraps generation in a pipeline with validation and repair~\cite{chen2023chatunitest}.
 Teaching a model to debug its own output from execution results improves code generation~\cite{chen2023selfdebug}.
-Code-generation benchmarks judge programs by executing tests~\cite{chen2021humaneval}. We measure test
+Code-generation benchmarks judge programs by executing tests~\cite{chen2021humaneval}. Mutation testing has already been used to steer LLM test generation: MuTAP asks the model to write tests that kill the mutants its first tests missed~\cite{dakhel2024mutap}, and an industrial system generates tests aimed at specific mutants~\cite{foster2025ach}. CoverUp feeds coverage gaps back to the model and repeats until coverage stops improving~\cite{pizzorno2024coverup}. These systems add feedback as part of the method. We ask the narrower question of what each stage of a simple pipeline contributes on its own, using the same measures for every condition. We measure test
 quality by mutation score, the classic fault-detection proxy~\cite{jia2011mutation}, in addition to coverage.
 Our contribution relative to this work is a controlled ablation of the stages of one pipeline, with the same
 subjects, models and measures across all conditions, rather than a new generator.
@@ -113,6 +113,10 @@ token counts are exact and prices change.
 continue only if some stage changes mutation score by ten points or more. The pilot passed it, so we extended to 36 units. We run all conditions on all units and report all runs. Runs whose test file was refused
 or in which no test was accepted are included with a mutation score of zero.
 
+\textbf{Prompts and harness.} The three prompts are in \texttt{scripts/prompts.py}. The plan prompt gives the function and asks first for the testable obligations stated or implied by its documentation and then for a numbered test plan with inputs, expected results, edge cases and error cases, without code and without assuming undocumented behavior. The generation prompt asks for one pytest file that imports the function, uses only pytest and the standard library, is deterministic, and does not touch files, the network, random numbers or the clock. The repair prompt shows the function, the test file and the pytest output, and asks the model to correct tests that expect behavior the function does not have, keep the passing tests and leave the function unchanged. Each test run is limited to sixty seconds and each mutant run to thirty. The mutants of a function are drawn with a seed derived from the function name, so every condition faces the same mutants. A mutant counts as killed when at least one accepted test fails, errors or times out on it. The mutation harness first checks that the accepted tests pass on an unmodified copy of the function.
+
+\textbf{Deviations from the written plan.} The design file in the repository (\texttt{STUDY\_DESIGN.md}) was written before any model call. It planned a larger full study, four libraries including sortedcontainers, mutation scoring with the mutmut tool and dollar cost from public prices. We ran three libraries and 36 units, scored mutation with our own small AST operators, and report tokens because no prices were recorded. The decision rule and the conditions are as planned.
+
 \section{Results}\label{sec:results}
 Table~\ref{tab:main} gives the per-condition means and Table~\ref{tab:paired} the paired differences; Figures~\ref{fig:main} and~\ref{fig:forest} show them. All 288 runs (36 units, 2 models, 4 conditions) completed.
 Eleven runs were refused by the static screen or failed to parse, and 22 runs ended with no accepted test (including those 11).
@@ -147,6 +151,33 @@ Sonnet's one-shot run (mutation score 0.88) matches the full Nova Lite pipeline 
 
 \textbf{Two models (RQ4).} The ordering of conditions is similar for both models, with D best and B not better than A, but the size of the gain differs. The stronger model starts near the ceiling (line coverage 1.00 and mutation score 0.88 one-shot), which leaves little room to improve.
 
+\subsection{Results by Library}
+\input{tables_extra.tex}
+Table~\ref{tab:lib} splits the mutation score by library. The gains are not uniform. For the low-cost model the full pipeline reaches 0.96 on toolz and 0.92 on boltons, but only 0.70 on more-itertools, where one-shot generation scored 0.68. On more-itertools planning lowers the score for both models: from 0.68 to 0.61 for Nova Lite and from 0.75 to 0.66 for Sonnet. With 11 to 13 units per library these cells are small, so we read them as a pattern to test, not a finding. One plausible reading is that the more-itertools functions are iterator utilities whose behavior a written plan describes loosely, so a plan can commit the model to wrong expectations that only execution can correct. We did not test this.
+
+\subsection{How Repair Behaves}
+Table~\ref{tab:repair} shows how many repairs each run used. The two models behave very differently. Nova Lite used all three repairs in 25 of 36 runs in condition C and in 25 of 36 in condition D, with a mean of 2.25 and 2.31 repairs. Sonnet needed no repair in 29 of 36 runs in C and in 26 of 36 in D. Repair therefore matters mostly for the model whose first draft often fails. Because Nova Lite so often reached the limit of three repairs, a larger limit could help it further; we did not test one.
+
+\subsection{Outcomes and Failures}
+Table~\ref{tab:outcome} reports what happened to the generated files. Under condition D, every collected test was accepted in 36 of 36 Sonnet runs and in 11 of 36 Nova Lite runs. Nova Lite's accepted share stays between 0.64 and 0.75 in every condition, so even after repair about a quarter of its tests do not survive the three reruns. The static screen refused a file or the file failed to parse in 2 Nova Lite runs under each of conditions A and B and in none under C and D; for Sonnet the counts are 2, 4, 1 and 0 for A to D. The refusals include imports such as \texttt{types} and \texttt{inspect}, which the screen does not allow, so a looser screen would raise the scores of the conditions that produced them. Looking function by function (Figure~\ref{fig:perunit}), the full pipeline raised the one-shot score for 9 of 36 functions for Nova Lite, left it unchanged for 25 and lowered it for 2; for Sonnet it raised the score for 4 functions, left it unchanged for 32 and lowered it for none. The mean gains therefore come from a minority of functions. Many runs also already sit at the ceiling: 20 of 36 one-shot Nova Lite runs and 28 of 36 one-shot Sonnet runs score 1.0, which is why differences between conditions are small for the stronger model.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_perunit.pdf}
+\caption{Mutation score of one-shot generation (horizontal) against the full pipeline (vertical) for each function, with a small jitter so that tied points are visible. Points above the diagonal improved. Most points sit on the diagonal, where the pipeline changed nothing, and few lie below it.}
+\label{fig:perunit}
+\end{figure}
+
+\section{Discussion}
+\textbf{Why repair helps and planning does not.} Repair is the only stage that uses evidence from running the code: a failing test is a concrete observation about the function, and the model can use it. Planning has no such evidence. It adds a second description of the same documentation, which can raise the number of tests the model writes without making them sharper and, as the library split suggests, can commit the model to a wrong expectation. This reading fits the data but the study does not isolate the mechanism.
+
+\textbf{What a team might take from it.} If a team can afford only one addition to a one-shot test generator, these results favor execution feedback with repair over planning. Planning is worth adding mainly when the goal is more tests from a weak model. A strong model gains little from either stage on short functions, so its one-shot cost is the number to beat. These are suggestions from 36 short functions and two models, not a guarantee for other code, models or prompts.
+
+\textbf{What would make the study stronger.} Longer functions or more mutation operators would give each score more mutants. A larger repair limit would show whether the weak model keeps improving. A renamed-identifier subset would test contamination, and prompts tuned for each stage would test whether the stages are limited by the prompts.
+
+\section{Reproducing the Study}
+The repository contains the unit selection (\texttt{scripts/subjects.py}), the pipeline (\texttt{scripts/pipeline.py}), the evaluation harness (\texttt{scripts/evaluate.py}), the runner (\texttt{scripts/run\_study.py}) and an offline re-scoring script (\texttt{scripts/rescore.py}) that re-evaluates saved tests without calling a model. \texttt{scripts/make\_tables.py} and \texttt{scripts/make\_figures.py} produce every table and figure from the result files, and the \texttt{osaudit} configuration at the repository root checks that each number printed in the paper traces to a result file. Re-running the models needs an AWS account with access to the two models; re-scoring and rebuilding the paper do not.
+
 \section{Threats to Validity}
 \textbf{Few mutants per function.} The functions are short, so most produce few mutants: the median is three per run and 30 of the 36 units have fewer than five. A mutation score is therefore a coarse fraction, and differences of a few points reflect one or two mutants.
 We report intervals and make no significance claims beyond them; the Sonnet result in particular has an interval touching zero. A larger study with longer functions or more operators would sharpen it.
@@ -154,7 +185,7 @@ We report intervals and make no significance claims beyond them; the Sonnet resu
 \textbf{Generality.} One language, three libraries and two models limit what the results show. Both models are accessed through one provider and one prompt per stage; we did not tune prompts.
 \textbf{Mutation operators.} The operators are a small standard set and some mutants are equivalent, which lowers every score.
 \textbf{Oracle.} Repair works from failing runs on the original function, so it can make tests encode the function's actual behavior, including bugs. Planning has no such feedback, which may be part of why it adds tests but not fault detection.
-\textbf{Scoring of failures.} Unsafe or empty runs count as zero, which penalizes conditions in which a model more often produces an unusable file.
+\textbf{Static screen.} The screen refused some files that used harmless standard-library modules, so refusals are a property of our harness as well as of the models. \textbf{Scoring of failures.} Unsafe or empty runs count as zero, which penalizes conditions in which a model more often produces an unusable file.
 
 \section{Conclusion}
 In this ablation of an LLM unit-test generation pipeline on 36 public Python functions, the stage that raised mutation score was execution feedback with repair, especially after planning; planning alone raised the count of accepted tests but not fault detection.

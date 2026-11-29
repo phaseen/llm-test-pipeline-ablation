@@ -79,7 +79,68 @@ def main():
     t2 += ["\\bottomrule", "\\end{tabular}",
            "\\caption{Paired per-unit differences between conditions (36 pairs each). Intervals are bootstrap 95\\% "
            "intervals over units.}", "\\label{tab:paired}", "\\end{table}"]
+    for m in models:
+        key = KEY[NAMES[m]]
+        a_ = {r["unit"]: r["mutation_score"] for r in by[(m, "A")].values()}
+        d_ = {r["unit"]: r["mutation_score"] for r in by[(m, "D")].values()}
+        nums.setdefault("perunit", {})[key] = {
+            "up": sum(d_[u] > a_[u] + 1e-9 for u in a_), "same": sum(abs(d_[u] - a_[u]) < 1e-9 for u in a_),
+            "down": sum(d_[u] < a_[u] - 1e-9 for u in a_)}
     OUT.mkdir(exist_ok=True)
+
+    LIBS = [("toolz", "toolz"), ("more_itertools", "more-itertools"), ("boltons", "boltons")]
+    t3 = ["\\begin{table}[t]", "\\centering", "\\footnotesize\\setlength{\\tabcolsep}{4pt}",
+          "\\begin{tabular}{@{}llrrrrr@{}}", "\\toprule",
+          "Model & Library & Units & A & B & C & D\\\\", "\\midrule"]
+    t4 = ["\\begin{table}[t]", "\\centering", "\\footnotesize\\setlength{\\tabcolsep}{4pt}",
+          "\\begin{tabular}{@{}llrrrrr@{}}", "\\toprule",
+          "Model & Cond. & 0 repairs & 1 & 2 & 3 (limit) & Mean repairs\\\\", "\\midrule"]
+    t5 = ["\\begin{table}[t]", "\\centering", "\\footnotesize\\setlength{\\tabcolsep}{4pt}",
+          "\\begin{tabular}{@{}llrrrrr@{}}", "\\toprule",
+          "Model & Cond. & All tests pass & Share accepted & Refused file & No accepted test & Score at ceiling\\\\",
+          "\\midrule"]
+    for mi, m in enumerate(models):
+        key = KEY[NAMES[m]]
+        for L, Lname in LIBS:
+            cells = []
+            for c in CONDS:
+                d = [r for r in by[(m, c)].values() if r["unit"].split(".")[0] == L]
+                nums.setdefault("lib", {}).setdefault(key, {}).setdefault(L, {})[c] = {
+                    "mut": sum(r["mutation_score"] for r in d) / len(d), "n": len(d)}
+                cells.append(f"{nums['lib'][key][L][c]['mut']:.2f}")
+            n_units = nums["lib"][key][L]["A"]["n"]
+            t3.append(f"{NAMES[m] if L == 'toolz' else ''} & {Lname} & {n_units} & " + " & ".join(cells) + "\\\\")
+        for c in CONDS:
+            d = list(by[(m, c)].values())
+            allpass = sum(1 for r in d if r["n_collected"] > 0 and r["n_accepted"] == r["n_collected"])
+            shares = [r["n_accepted"] / r["n_collected"] for r in d if r["n_collected"] > 0]
+            rep = {f"r{k}": sum(1 for r in d if r["repairs"] == k) for k in range(4)}
+            rep["mean"] = sum(r["repairs"] for r in d) / len(d)
+            nums.setdefault("rep", {}).setdefault(key, {})[c] = rep
+            out = {"allpass": allpass, "share": sum(shares) / len(shares), "unsafe": sum(bool(r["unsafe"]) for r in d),
+                   "zeroacc": sum(r["n_accepted"] == 0 for r in d),
+                   "ceiling": sum(r["mutation_score"] >= 0.999 for r in d)}
+            nums.setdefault("out", {}).setdefault(key, {})[c] = out
+            if c in ("C", "D"):
+                t4.append(f"{NAMES[m] if c == 'C' else ''} & {c} & {rep['r0']} & {rep['r1']} & {rep['r2']} & {rep['r3']} "
+                          f"& {rep['mean']:.2f}\\\\")
+            t5.append(f"{NAMES[m] if c == 'A' else ''} & {c} & {allpass} & {out['share']:.2f} & {out['unsafe']} & "
+                      f"{out['zeroacc']} & {out['ceiling']}\\\\")
+        if mi < len(models) - 1:
+            for t in (t3, t4, t5):
+                t.append("\\midrule")
+    t3 += ["\\bottomrule", "\\end{tabular}",
+           "\\caption{Mean mutation score by library, condition and model. Units: functions drawn from each library.}",
+           "\\label{tab:lib}", "\\end{table}"]
+    t4 += ["\\bottomrule", "\\end{tabular}",
+           "\\caption{Number of runs (of 36) that used 0, 1, 2 or 3 repairs, and the mean number of repairs per run.}",
+           "\\label{tab:repair}", "\\end{table}"]
+    t5 += ["\\bottomrule", "\\end{tabular}",
+           "\\caption{Outcome of the generated test files, as run counts out of 36 except the share. All tests pass: every "
+           "collected test was accepted. Share accepted: accepted divided by collected tests, averaged over runs with at "
+           "least one test. Refused file: rejected by the static screen or did not parse. Score at ceiling: mutation score of 1.0.}",
+           "\\label{tab:outcome}", "\\end{table}"]
+    (OUT / "tables_extra.tex").write_text("\n".join(t3) + "\n\n" + "\n".join(t4) + "\n\n" + "\n".join(t5) + "\n")
     (OUT / "tables.tex").write_text("\n".join(t1) + "\n\n" + "\n".join(t2) + "\n")
     nums["magnitude"] = {k: {kk: {kkk: abs(vvv) for kkk, vvv in vv.items()} for kk, vv in v.items()}
                          for k, v in nums["diff"].items()}

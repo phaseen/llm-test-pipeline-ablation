@@ -1,7 +1,7 @@
 schema = "https://github.com/ASSERT-KTH/assert-research-agent/blob/main/schemas/audit-v1.json"
 
 [paper]
-tex = ["paper/main.tex", "paper/tables.tex"]
+tex = ["paper/main.tex", "paper/tables.tex", "paper/tables_extra.tex"]
 
 [results]
 files = ["results/paper_numbers.json"]

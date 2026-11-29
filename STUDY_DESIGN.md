@@ -58,3 +58,11 @@ Tests run locally and cost nothing.
 ## Not in scope
 
 No employer data, tools, services or internal methods. Only public libraries and standard tools.
+
+## Deviations from this plan (recorded after the study)
+
+The text above is the plan written before any model call. The study as run differs in these ways:
+three libraries (toolz, more-itertools, boltons) and 36 units instead of four libraries and a 60-unit full study;
+mutation scoring with the repository's own AST operators (scripts/mutate.py) instead of mutmut;
+cost reported as tokens per accepted test, because no prices were recorded.
+The conditions A to D, the accepted-test definition and the pilot decision rule are as planned.
